@@ -1,328 +1,416 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1261d6">
-  <title>j400+ | Master Science. Score 400+.</title>
-
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3d">
+<title>j400+ | Master Science. Score 400+</title>
+<style>
+:root{--navy:#101b3d;--navy2:#172653;--blue:#2864f0;--cyan:#49d8e8;--bg:#f4f7ff;--text:#182342;--muted:#78839e;--white:#fff;--line:#e7ebf5;--green:#18b981;--orange:#ffad42;--red:#ef5d6c;--shadow:0 12px 35px rgba(23,38,83,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+#intro-screen.active{display:flex}
+#intro-screen{background:radial-gradient(circle at 80% 20%,#284b9d 0,transparent 32%),linear-gradient(135deg,#0b1534,#172d66 65%,#101b3d);color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden}
+.intro-wrap{width:min(680px,100%);display:flex;flex-direction:column;align-items:center;gap:20px}
+.brand-mark{font-size:clamp(48px,10vw,78px);font-weight:1000;letter-spacing:-5px;color:#fff}
+.brand-mark span{color:var(--cyan)}
+.intro-subtitle{color:#cbd7f5;font-size:16px;max-width:430px;line-height:1.7}
+.boy-scene{height:220px;width:220px;position:relative;display:grid;place-items:center;margin:8px 0}
+.boy-shadow{position:absolute;bottom:18px;width:105px;height:16px;background:#06102b;opacity:.45;border-radius:50%;filter:blur(5px);animation:shadow 1s ease-in-out infinite}
+.boy{position:relative;width:112px;height:150px;animation:jump 1s ease-in-out infinite}
+.boy-head{position:absolute;top:5px;left:27px;width:58px;height:58px;border-radius:50%;background:#f3bd91;border:4px solid #10204b}
+.boy-hair{position:absolute;top:0;left:25px;width:62px;height:27px;background:#20213a;border-radius:50% 50% 35% 35%;z-index:2}
+.boy-eye{position:absolute;top:30px;width:5px;height:7px;border-radius:50%;background:#182342;z-index:3}
+.boy-eye.left{left:42px}.boy-eye.right{left:66px}
+.boy-smile{position:absolute;top:40px;left:48px;width:17px;height:9px;border-bottom:3px solid #a84c4c;border-radius:0 0 50% 50%;z-index:3}
+.boy-body{position:absolute;top:61px;left:30px;width:52px;height:57px;background:#21b9d1;border:4px solid #10204b;border-radius:16px 16px 10px 10px}
+.boy-arm{position:absolute;top:65px;width:18px;height:51px;background:#f3bd91;border:4px solid #10204b;border-radius:14px}
+.boy-arm.left{left:12px;transform:rotate(35deg);transform-origin:top}
+.boy-arm.right{right:10px;transform:rotate(-35deg);transform-origin:top}
+.boy-leg{position:absolute;top:109px;width:20px;height:39px;background:#273a79;border:4px solid #10204b;border-radius:10px}
+.boy-leg.left{left:34px;transform:rotate(22deg)}.boy-leg.right{left:62px;transform:rotate(-22deg)}
+.spark{position:absolute;color:#ffda70;font-size:25px;animation:twinkle 1.2s ease-in-out infinite}
+.spark.one{top:28px;left:25px}.spark.two{right:20px;top:60px;animation-delay:.4s}.spark.three{bottom:40px;right:34px;animation-delay:.7s}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(-3deg)}}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(.7);opacity:.2}}
+@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.2) rotate(25deg);opacity:1}}
+.start-btn{border:0;background:linear-gradient(135deg,#48d7e7,#2b83ff);color:#071638;font-weight:900;padding:17px 27px;border-radius:15px;min-width:220px;box-shadow:0 12px 30px #020b2c66;display:flex;align-items:center;justify-content:center;gap:24px;font-size:16px}
+.start-btn span{font-size:22px}
+.start-btn:hover{transform:translateY(-2px)}
+.intro-note{font-size:12px;color:#9eafd7}
+#app{display:none}
+#app.active{display:block}
+.topbar{height:72px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:20;box-shadow:0 5px 20px #07133133}
+.top-brand{font-size:27px;font-weight:1000;letter-spacing:-1.5px}
+.top-brand span{color:var(--cyan)}
+.top-right{display:flex;align-items:center;gap:14px}
+.top-pill{padding:8px 12px;background:#ffffff14;border:1px solid #ffffff20;border-radius:30px;font-size:12px;color:#dbe6ff}
+.avatar{width:38px;height:38px;background:#35c8dc;color:#0e1b3d;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.menu-toggle{display:none;background:#ffffff18;border:0;color:#fff;border-radius:9px;padding:9px 12px;font-size:19px}
+.app-layout{display:flex;min-height:calc(100vh - 72px)}
+.sidebar{width:255px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:23px 15px;display:flex;flex-direction:column;gap:8px}
+.side-label{font-size:10px;letter-spacing:1.5px;color:#9aa4ba;font-weight:900;padding:12px 12px 7px}
+.side-link,.nav-btn{border:0;background:transparent;width:100%;text-align:left;padding:12px 13px;border-radius:11px;color:#63708e;font-weight:700;display:flex;align-items:center;gap:12px;font-size:13px}
+.side-link:hover,.nav-btn:hover{background:#f1f5ff;color:var(--blue)}
+.side-link.active,.nav-btn.active{background:#eaf0ff;color:var(--blue)}
+.side-icon{font-size:17px;width:22px;text-align:center}
+.sidebar-bottom{margin-top:auto;background:#f2f6ff;border-radius:14px;padding:15px}
+.sidebar-bottom strong{font-size:13px}.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:5px}
+.main-content{flex:1;min-width:0;padding:28px clamp(16px,3vw,38px);max-width:1500px;margin:0 auto;width:100%}
+.view{display:none}.view.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+.page-heading h1{font-size:clamp(23px,3vw,30px);letter-spacing:-1px;color:#17264b}
+.page-heading p{font-size:13px;color:var(--muted);margin-top:7px}
+.primary-btn{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 17px;font-size:12px;font-weight:800}
+.primary-btn:hover{background:#174ed0}
+.secondary-btn{border:1px solid var(--line);border-radius:10px;background:#fff;color:#455474;padding:10px 15px;font-size:12px;font-weight:800}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:24px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #1c31500a}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}
+.stat-icon{width:34px;height:34px;border-radius:10px;background:#edf2ff;display:grid;place-items:center;font-size:17px}
+.stat-number{font-size:27px;font-weight:900;margin-top:13px;letter-spacing:-1px}
+.stat-caption{font-size:11px;color:#99a3b8;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 5px 18px #1c315008}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel-heading h2{font-size:16px;letter-spacing:-.3px}
+.panel-heading p{font-size:11px;color:var(--muted);margin-top:4px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.subject-card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:17px;text-align:left;transition:.2s;min-width:0}
+.subject-card:hover{border-color:#9cb5ff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.subject-card .subject-emoji{font-size:25px}
+.subject-card h3{font-size:13px;margin:10px 0 5px}
+.subject-card p{font-size:10px;color:var(--muted)}
+.progress-track{height:7px;background:#edf0f7;border-radius:10px;overflow:hidden;margin-top:13px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2864f0,#49d8e8);border-radius:10px;width:0}
+.subject-progress-row{display:flex;justify-content:space-between;font-size:11px;margin-top:12px;color:#66728d}
+.rank-list{display:flex;flex-direction:column;gap:14px}
+.rank-row{display:flex;align-items:center;gap:11px}
+.rank-number{width:28px;height:28px;border-radius:9px;background:#eff3ff;color:#4165c2;display:grid;place-items:center;font-size:11px;font-weight:900}
+.rank-info{flex:1;min-width:0}
+.rank-info strong{font-size:12px;display:block}
+.rank-info span{font-size:10px;color:var(--muted)}
+.rank-points{font-size:12px;font-weight:900;color:#385fc5}
+.section-gap{margin-top:22px}
+.subject-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.topic-list{display:flex;flex-direction:column;gap:7px}
+.topic-item{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;text-align:left;font-size:12px;color:#53617f;font-weight:700}
+.topic-item.active{background:#edf3ff;border-color:#a9c0ff;color:#2358d8}
+.topic-item small{display:block;font-size:10px;color:#98a2b8;font-weight:500;margin-top:4px}
+.lesson-content{line-height:1.8;font-size:14px;color:#4b5874}
+.lesson-content h2{font-size:21px;color:#1a294e;margin-bottom:10px}
+.lesson-content h3{font-size:16px;color:#20345f;margin:20px 0 8px}
+.lesson-content p{margin:9px 0}
+.lesson-content ul,.lesson-content ol{padding-left:22px;margin:8px 0}
+.lesson-content li{margin:6px 0}
+.example-box{background:#f1f6ff;border-left:4px solid var(--blue);padding:14px;border-radius:8px;margin:14px 0}
+.example-box strong{color:#214db2}
+.quiz-question{padding:15px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.quiz-question h4{font-size:13px;line-height:1.6;margin-bottom:12px}
+.option-label{display:flex;align-items:center;gap:9px;padding:9px;border-radius:8px;font-size:12px;color:#586580;cursor:pointer}
+.option-label:hover{background:#f4f7ff}
+.option-label input{accent-color:var(--blue)}
+.result-note{padding:12px;border-radius:10px;font-size:12px;margin-top:12px;display:none}
+.result-note.show{display:block}
+.result-note.correct{background:#e9fbf4;color:#12845c}
+.result-note.wrong{background:#fff0f1;color:#c54858}
+.ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:17px}
+.chat-panel{background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:570px;overflow:hidden}
+.chat-header{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.ai-avatar{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#2864f0,#49d8e8);display:grid;place-items:center;color:#fff;font-size:20px}
+.chat-header strong{font-size:14px}.chat-header small{display:block;color:var(--green);font-size:10px;margin-top:3px}
+.chat-messages{padding:20px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;max-height:460px}
+.chat-bubble{max-width:88%;padding:13px 15px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.chat-bubble.bot{align-self:flex-start;background:#f0f4ff;color:#334364;border-top-left-radius:4px}
+.chat-bubble.user{align-self:flex-end;background:#2864f0;color:#fff;border-top-right-radius:4px}
+.chat-form{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;outline:none}
+.chat-form input:focus{border-color:#8aa8ff}
+.chat-side{display:flex;flex-direction:column;gap:14px}
+.chat-side .panel p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:7px}
+.chat-side select,.filter-select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#455474;font-size:12px;margin-top:10px}
+.prompt-chip{display:block;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px;margin-top:8px;width:100%;text-align:left;color:#586580;font-size:11px}
+.prompt-chip:hover{background:#f0f4ff;border-color:#b6c8ff}
+.cbt-box{max-width:800px;margin:auto}
+.cbt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.cbt-question{font-size:17px;line-height:1.6;font-weight:800;margin:20px 0}
+.cbt-options{display:grid;gap:10px}
+.cbt-option{border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;text-align:left;font-size:13px;color:#4b5874}
+.cbt-option:hover{border-color:#9bb4ff;background:#f7f9ff}
+.cbt-option.selected{border-color:var(--blue);background:#edf3ff;color:#2256d4}
+.cbt-footer{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.empty-state{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#17264b;color:#fff;padding:12px 18px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.topbar{padding:0 15px;height:64px}.menu-toggle{display:block}.top-brand{font-size:24px}.top-pill{display:none}.app-layout{min-height:calc(100vh - 64px)}.sidebar{position:fixed;top:64px;bottom:0;left:0;z-index:30;transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow);overflow:auto}.sidebar.open{transform:translateX(0)}.main-content{padding:22px 14px}.subject-layout{grid-template-columns:1fr}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ai-layout{grid-template-columns:1fr}.chat-side{display:grid;grid-template-columns:1fr 1fr}.chat-panel{min-height:540px}.chat-messages{max-height:400px}}
+@media(max-width:480px){.stats-grid{gap:9px}.stat-card{padding:13px}.stat-number{font-size:23px}.subject-grid{gap:9px}.subject-card{padding:13px}.subject-card h3{font-size:12px}.chat-side{grid-template-columns:1fr}.page-heading{margin-bottom:18px}.panel{padding:16px}}
+</style>
 </head>
 <body>
-
-  <!-- INTRO SCREEN -->
-  <section id="intro-screen" class="screen active">
-    <div class="intro-content">
-
-      <div class="jumping-boy">
-        <div class="boy">
-          <div class="head"></div>
-          <div class="body"></div>
-          <div class="arm left"></div>
-          <div class="arm right"></div>
-          <div class="leg left"></div>
-          <div class="leg right"></div>
-        </div>
-        <div class="shadow"></div>
-      </div>
-
-      <h1 class="logo">j<span>400</span>+</h1>
-      <p class="tagline">Master Science. Score 400+.</p>
-
-      <button id="start-btn" class="start-btn" type="button">
-        Start Learning
-        <span>→</span>
-      </button>
-
-      <p class="intro-note">Your journey to excellence starts here.</p>
-    </div>
-  </section>
-
-  <!-- MAIN APPLICATION -->
-  <section id="app" class="screen">
-
-    <!-- HEADER -->
-    <header class="topbar">
-      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">
-        ☰
-      </button>
-
-      <div class="brand">j<span>400</span>+</div>
-
-      <div class="header-right">
-        <span id="header-points">0 pts</span>
-        <span id="header-level">Level 1</span>
-      </div>
-    </header>
-
-    <div class="app-layout">
-
-      <!-- SIDEBAR -->
-      <aside id="sidebar" class="sidebar">
-
-        <div class="sidebar-welcome">
-          <h2>Welcome to j400+</h2>
-          <p>Choose your target and start learning.</p>
-        </div>
-
-        <div class="sidebar-heading">STUDY</div>
-
-        <nav id="subject-list" class="subject-list">
-          <!-- Subjects added by App.js -->
-        </nav>
-
-        <div class="sidebar-divider"></div>
-
-        <button class="side-link active" data-page="dashboard">
-          🏆 Ranking
-        </button>
-
-        <button class="side-link" data-page="cbt">
-          📝 TEST CBT
-        </button>
-
-        <div class="sidebar-footer">
-          <strong>j400+</strong>
-          <p>Master Science. Score 400+.</p>
-        </div>
-
-      </aside>
-
-      <!-- MAIN CONTENT -->
-      <main class="main-content">
-
-        <!-- DASHBOARD -->
-        <section id="dashboard-view" class="view active">
-
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">YOUR PERFORMANCE</p>
-              <h1>Ranking</h1>
-              <p>Keep learning, keep passing and climb the rankings.</p>
-            </div>
-          </div>
-
-          <div class="stats-grid">
-
-            <div class="stat-card">
-              <span class="stat-icon">⭐</span>
-              <p>Total Points</p>
-              <h2 id="dashboard-points">0</h2>
-            </div>
-
-            <div class="stat-card">
-              <span class="stat-icon">📚</span>
-              <p>Topics Passed</p>
-              <h2 id="dashboard-passed">0</h2>
-            </div>
-
-            <div class="stat-card">
-              <span class="stat-icon">🔥</span>
-              <p>Study Streak</p>
-              <h2 id="dashboard-streak">0</h2>
-            </div>
-
-            <div class="stat-card">
-              <span class="stat-icon">🏅</span>
-              <p>Current Level</p>
-              <h2 id="dashboard-level">1</h2>
-            </div>
-
-          </div>
-
-          <div class="content-card">
-            <div class="card-heading">
-              <div>
-                <h2>Leaderboard</h2>
-                <p>Students ranked by their learning achievements.</p>
-              </div>
-            </div>
-
-            <div class="table-scroll">
-              <div class="ranking-header">
-                <span>Rank</span>
-                <span>Student</span>
-                <span>Passed</span>
-                <span>Points</span>
-                <span>Level</span>
-              </div>
-
-              <div id="ranking-list"></div>
-            </div>
-
-            <p class="small-note">
-              Guest mode: this leaderboard is currently local to this device.
-              Online student rankings will be added with Firebase.
-            </p>
-          </div>
-
-          <div class="content-card">
-            <h2>Your learning progress</h2>
-            <p id="progress-description">Start studying to build your progress.</p>
-            <div class="progress-track">
-              <div id="progress-bar"></div>
-            </div>
-            <span id="progress-percentage">0% completed</span>
-          </div>
-
-        </section>
-
-        <!-- STUDY VIEW -->
-        <section id="study-view" class="view">
-
-          <div id="topic-list-container">
-
-            <button class="back-dashboard" id="back-dashboard">
-              ← Dashboard
-            </button>
-
-            <div class="page-heading">
-              <div>
-                <p class="eyebrow">JAMB SYLLABUS</p>
-                <h1 id="subject-title">Study</h1>
-                <p id="subject-description">
-                  Choose a topic to begin.
-                </p>
-              </div>
-            </div>
-
-            <div class="content-card">
-              <h2>Study Topics</h2>
-              <div id="topics-grid" class="topics-grid"></div>
-            </div>
-
-          </div>
-
-          <!-- LESSON -->
-          <div id="lesson-container" class="hidden">
-
-            <button id="back-to-topics" class="back-dashboard">
-              ← Back to Topics
-            </button>
-
-            <div class="lesson-top">
-              <p class="eyebrow">YOUR STUDY SESSION</p>
-              <h1 id="lesson-title"></h1>
-              <span class="lesson-badge">400+ FOCUS</span>
-            </div>
-
-            <article id="lesson-content" class="lesson-content">
-            </article>
-
-            <div class="understanding-card">
-              <h2>Have you understood this topic?</h2>
-              <p>Choose honestly so j400+ can guide your learning.</p>
-
-              <div class="understanding-buttons">
-                <button id="understand-btn" class="understand-btn">
-                  ✓ I Understand
-                </button>
-
-                <button id="dont-understand-btn" class="dont-understand-btn">
-                  ↻ I Don't Understand
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- TOPIC TEST -->
-          <div id="topic-test-container" class="hidden">
-
-            <button id="back-to-lesson" class="back-dashboard">
-              ← Back to Lesson
-            </button>
-
-            <div class="page-heading">
-              <div>
-                <p class="eyebrow">TOPIC ASSESSMENT</p>
-                <h1>Test Your Understanding</h1>
-                <p>20 questions based on the lesson you studied.</p>
-              </div>
-            </div>
-
-            <div class="content-card">
-              <div class="quiz-meta">
-                <span id="topic-question-number">Question 1 of 20</span>
-                <span id="topic-question-score">Score: 0</span>
-              </div>
-
-              <div class="progress-track">
-                <div id="topic-quiz-progress"></div>
-              </div>
-
-              <h2 id="topic-question"></h2>
-
-              <div id="topic-options" class="quiz-options"></div>
-
-              <p id="topic-feedback" aria-live="polite"></p>
-
-              <button id="topic-next" class="action-btn" disabled>
-                Next Question →
-              </button>
-            </div>
-
-          </div>
-
-        </section>
-
-        <!-- CBT VIEW -->
-        <section id="cbt-view" class="view">
-
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">EXAMINATION CENTRE</p>
-              <h1>TEST CBT</h1>
-              <p>Practise your examination skills.</p>
-            </div>
-          </div>
-
-          <div id="cbt-home" class="content-card">
-            <h2>Choose your CBT subject</h2>
-            <p>Select a subject to begin a practice examination.</p>
-
-            <div id="cbt-subjects" class="cbt-subject-grid"></div>
-          </div>
-
-          <div id="cbt-exam" class="content-card hidden">
-            <button id="exit-cbt" class="back-dashboard">
-              ← Exit Examination
-            </button>
-
-            <div class="quiz-meta">
-              <span id="cbt-counter">Question 1</span>
-              <span id="cbt-timer">00:00</span>
-            </div>
-
-            <h2 id="cbt-question"></h2>
-
-            <div id="cbt-options" class="quiz-options"></div>
-
-            <p id="cbt-feedback" aria-live="polite"></p>
-
-            <button id="cbt-next" class="action-btn" disabled>
-              Next Question →
-            </button>
-          </div>
-
-          <div id="cbt-result" class="content-card hidden">
-            <h2>Examination Completed</h2>
-            <h1 id="cbt-final-score">0%</h1>
-            <p id="cbt-result-description"></p>
-            <button id="cbt-restart" class="action-btn">
-              Try Another Test
-            </button>
-          </div>
-
-        </section>
-
-      </main>
-    </div>
-  </section>
-
-  <script src="App.js"></script>
+<section id="intro-screen" class="screen active">
+<div class="intro-wrap">
+<div class="brand-mark">j400<span>+</span></div>
+<p class="intro-subtitle">Your journey to a 400+ JAMB score starts here. Learn smarter, practise harder and reach your goal.</p>
+<div class="boy-scene">
+<span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span>
+<div class="boy-shadow"></div>
+<div class="boy">
+<div class="boy-hair"></div><div class="boy-head"></div><div class="boy-eye left"></div><div class="boy-eye right"></div><div class="boy-smile"></div>
+<div class="boy-body"></div><div class="boy-arm left"></div><div class="boy-arm right"></div><div class="boy-leg left"></div><div class="boy-leg right"></div>
+</div>
+</div>
+<h2>Ready to score 400+?</h2>
+<p class="intro-note">Learn at your pace. Improve every day.</p>
+<button id="start-btn" class="start-btn" type="button">Start Learning <span>→</span></button>
+</div>
+</section>
+
+<section id="app" class="screen">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:13px">
+<button id="menu-toggle" class="menu-toggle" type="button">☰</button>
+<div class="top-brand">j400<span>+</span></div>
+</div>
+<div class="top-right"><div class="top-pill">🎯 Your 400+ journey</div><div class="avatar">S</div></div>
+</header>
+<div class="app-layout">
+<aside class="sidebar" id="sidebar">
+<div class="side-label">MAIN MENU</div>
+<button class="side-link active" data-page="dashboard"><span class="side-icon">⌂</span>Dashboard</button>
+<button class="side-link" data-page="study"><span class="side-icon">📚</span>Study Subjects</button>
+<button class="side-link" data-page="learning-ai"><span class="side-icon">🤖</span>Learning AI</button>
+<button class="side-link" data-page="cbt"><span class="side-icon">📝</span>Test CBT</button>
+<div class="side-label">YOUR SUBJECTS</div>
+<div id="subject-list"></div>
+<div class="sidebar-bottom"><strong>🚀 Keep going!</strong><p>Small daily improvements lead to big JAMB results. Stay consistent.</p></div>
+</aside>
+
+<main class="main-content">
+<section class="view active" id="dashboard-view">
+<div class="page-heading"><div><h1>Welcome to j400+ 👋</h1><p>Your personal JAMB preparation dashboard.</p></div><button class="primary-btn" data-go="study">Start studying →</button></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top">Topics completed <span class="stat-icon">📘</span></div><div class="stat-number" id="topics-completed">0</div><div class="stat-caption">Keep learning to improve</div></div>
+<div class="stat-card"><div class="stat-top">Practice points <span class="stat-icon">⭐</span></div><div class="stat-number" id="total-points">0</div><div class="stat-caption">Earn points from quizzes</div></div>
+<div class="stat-card"><div class="stat-top">Study streak <span class="stat-icon">🔥</span></div><div class="stat-number" id="study-streak">0 days</div><div class="stat-caption">Build a daily habit</div></div>
+<div class="stat-card"><div class="stat-top">Topics started <span class="stat-icon">🎯</span></div><div class="stat-number" id="topics-started">0</div><div class="stat-caption">Your learning progress</div></div>
+</div>
+<div class="dashboard-grid">
+<div class="panel"><div class="panel-heading"><div><h2>Your subjects</h2><p>Choose a subject and continue learning</p></div><button class="secondary-btn" data-go="study">View all</button></div><div class="subject-grid" id="all-subjects"></div></div>
+<div class="panel"><div class="panel-heading"><div><h2>Your progress</h2><p>Topics completed by subject</p></div></div><div id="progress-list"></div><div class="section-gap"><h3 style="font-size:13px;margin-bottom:12px">🏆 Your learning level</h3><div style="display:flex;justify-content:space-between;font-size:11px"><strong id="level-name">Beginner</strong><span id="level-points">0 points</span></div><div class="progress-track"><div class="progress-fill" id="level-progress"></div></div></div></div>
+</div>
+<div class="panel section-gap"><div class="panel-heading"><div><h2>How to use j400+</h2><p>Your simple study plan</p></div></div><div class="subject-grid">
+<div><strong style="font-size:13px">1. Choose a subject</strong><p style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">Select one of your JAMB subjects and choose a topic.</p></div>
+<div><strong style="font-size:13px">2. Learn the topic</strong><p style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">Read the explanation and examples carefully.</p></div>
+<div><strong style="font-size:13px">3. Practise questions</strong><p style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">Test your understanding and learn from mistakes.</p></div>
+</div></div>
+</section>
+
+<section class="view" id="study-view">
+<div class="page-heading"><div><h1>Study Subjects 📚</h1><p>Choose a subject, select a topic and start learning.</p></div></div>
+<div class="subject-grid" id="study-subject-cards"></div>
+<div class="subject-layout section-gap hidden" id="lesson-area">
+<div class="panel"><div class="panel-heading"><div><h2 id="topic-list-title">Topics</h2><p>Select a topic to study</p></div></div><div class="topic-list" id="topic-list"></div></div>
+<div class="panel"><div class="panel-heading"><div><h2 id="lesson-subject-name">Lesson</h2><p id="lesson-subtitle">Start with the basics</p></div><button class="secondary-btn" id="ask-ai-from-lesson">Ask Learning AI</button></div><article class="lesson-content" id="lesson-content"><div class="empty-state">Choose a topic to begin.</div></article><div id="topic-quiz-area" class="section-gap"></div></div>
+</div>
+</section>
+
+<section class="view" id="learning-ai-view">
+<div class="page-heading"><div><h1>Learning AI 🤖</h1><p>Your JAMB study coach. Ask questions and learn step by step.</p></div></div>
+<div class="ai-layout">
+<div class="chat-panel">
+<div class="chat-header"><div class="ai-avatar">✦</div><div><strong>j400+ Learning AI</strong><small>Study coach preview</small></div></div>
+<div class="chat-messages" id="chat-messages"><div class="chat-bubble bot">Hello! Welcome to j400+ Learning AI. 📚
+
+Choose a subject and tell me what you want to understand. I can help explain topics, work through examples and give you practice questions.
+
+What would you like to learn today?</div></div>
+<form class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Ask a JAMB question..." autocomplete="off" required><button class="primary-btn" type="submit">Send ➤</button></form>
+</div>
+<div class="chat-side">
+<div class="panel"><div class="panel-heading"><div><h2>Choose subject</h2><p>Set your learning subject</p></div></div><select id="ai-subject"></select></div>
+<div class="panel"><h2 style="font-size:14px">Try asking</h2><button class="prompt-chip" data-prompt="Teach me the basics of this subject.">Teach me the basics</button><button class="prompt-chip" data-prompt="Give me an easy worked example.">Give me a worked example</button><button class="prompt-chip" data-prompt="Give me five JAMB practice questions.">Give me practice questions</button><button class="prompt-chip" data-prompt="Explain this topic in simple steps.">Explain in simple steps</button></div>
+<div class="panel"><h2 style="font-size:14px">About Learning AI</h2><p>This version includes a local study-coach preview. A secure server connection is needed to provide live ChatGPT-style answers. Do not enter passwords or private information here.</p></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="cbt-view">
+<div class="page-heading"><div><h1>Test CBT 📝</h1><p>Practise multiple-choice questions and check your understanding.</p></div></div>
+<div class="panel cbt-box">
+<div id="cbt-setup">
+<h2 style="font-size:18px">Start a practice test</h2><p style="font-size:12px;color:var(--muted);margin:8px 0 17px">Choose a subject to begin your practice session.</p>
+<select id="cbt-subject" class="filter-select"></select>
+<button class="primary-btn" id="start-cbt" style="margin-top:15px">Start CBT →</button>
+</div>
+<div id="cbt-area" class="hidden">
+<div class="cbt-top"><strong id="cbt-subject-title">Practice test</strong><span id="cbt-counter" style="font-size:12px;color:var(--muted)">Question 1</span></div>
+<div class="progress-track"><div class="progress-fill" id="cbt-progress"></div></div>
+<div class="cbt-question" id="cbt-question"></div>
+<div class="cbt-options" id="cbt-options"></div>
+<div class="cbt-footer"><button class="secondary-btn" id="cbt-exit">Exit test</button><button class="primary-btn" id="cbt-next">Next question →</button></div>
+<div id="cbt-result" class="hidden"></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const subjects=[
+{id:"english",name:"Use of English",emoji:"📖",topics:[
+{id:"comprehension",title:"Reading Comprehension",level:"Beginner",content:`<h2>Reading Comprehension</h2><p>Reading comprehension is the ability to read a passage, understand its meaning and answer questions based on the information provided.</p><h3>How to answer comprehension questions</h3><ol><li>Read the passage carefully.</li><li>Identify the main idea of each paragraph.</li><li>Pay attention to words and expressions used by the writer.</li><li>Read each question and return to the relevant part of the passage.</li><li>Choose the answer that agrees with the passage.</li></ol><div class="example-box"><strong>Example:</strong><p>If a passage says that regular reading improves vocabulary, the main idea may be that reading helps people learn more words.</p></div><h3>Important JAMB tip</h3><p>Do not choose an answer simply because it is true in real life. Choose the answer supported by the passage.</p>`},
+{id:"lexis",title:"Lexis and Structure",level:"Beginner",content:`<h2>Lexis and Structure</h2><p>Lexis means vocabulary, while structure refers to how words are arranged to form correct sentences.</p><h3>What to study</h3><ul><li>Synonyms: words with similar meanings.</li><li>Antonyms: words with opposite meanings.</li><li>Correct tenses and concord.</li><li>Prepositions and conjunctions.</li><li>Idioms and figures of speech.</li></ul><div class="example-box"><strong>Example:</strong><p>Choose the word closest in meaning to <b>rapid</b>: A. Slow B. Fast C. Weak D. Late.</p><p>Answer: B. Fast.</p></div>`},
+{id:"oral",title:"Oral English",level:"Beginner",content:`<h2>Oral English</h2><p>Oral English deals with the sounds of spoken English and how they are produced.</p><h3>Important areas</h3><ul><li>Vowel sounds.</li><li>Consonant sounds.</li><li>Stress patterns.</li><li>Rhymes and syllables.</li><li>Intonation.</li></ul><p>A vowel sound is produced without a major blockage of air in the mouth. A consonant sound involves some restriction of airflow.</p>`}]},
+{id:"mathematics",name:"Mathematics",emoji:"➗",topics:[
+{id:"number",title:"Number Bases",level:"Beginner",content:`<h2>Number Bases</h2><p>A number base tells us how many different digits are used in a number system. The decimal system we use every day has base 10.</p><h3>Common number bases</h3><ul><li>Base 2: uses 0 and 1.</li><li>Base 8: uses digits 0 to 7.</li><li>Base 10: uses digits 0 to 9.</li><li>Base 16: uses digits 0 to 9 and letters A to F.</li></ul><div class="example-box"><strong>Worked example:</strong><p>Convert 1011₂ to base 10.</p><p>= 1×2³ + 0×2² + 1×2¹ + 1×2⁰</p><p>= 8 + 0 + 2 + 1 = <b>11₁₀</b></p></div>`},
+{id:"indices",title:"Indices",level:"Beginner",content:`<h2>Indices</h2><p>An index (plural: indices) tells us how many times a number is multiplied by itself.</p><div class="example-box"><strong>Example:</strong><p>2³ = 2 × 2 × 2 = 8.</p></div><h3>Laws of indices</h3><ul><li> aᵐ × aⁿ = aᵐ⁺ⁿ</li><li> aᵐ ÷ aⁿ = aᵐ⁻ⁿ, when a is not zero.</li><li> (aᵐ)ⁿ = aᵐⁿ</li><li> a⁰ = 1, when a is not zero.</li><li> a⁻ⁿ = 1/aⁿ, when a is not zero.</li></ul><div class="example-box"><strong>Worked example:</strong><p>2³ × 2² = 2⁵ = 32.</p></div>`},
+{id:"algebra",title:"Algebra",level:"Beginner",content:`<h2>Algebra</h2><p>Algebra is a branch of mathematics that uses letters and symbols to represent numbers.</p><h3>Like terms</h3><p>Like terms have the same variables raised to the same powers. For example, 3x and 5x are like terms.</p><div class="example-box"><strong>Worked example:</strong><p>Simplify 3x + 5x − 2x.</p><p>= (3 + 5 − 2)x = <b>6x</b>.</p></div><h3>Solving a simple equation</h3><p>Solve x + 4 = 9.</p><p>Subtract 4 from both sides: x = 9 − 4 = <b>5</b>.</p>`},
+{id:"sets",title:"Sets",level:"Beginner",content:`<h2>Sets</h2><p>A set is a well-defined collection of objects. The objects in a set are called elements or members.</p><div class="example-box"><strong>Example:</strong><p>A = {1, 2, 3, 4}. The number 2 is a member of A.</p></div><h3>Important symbols</h3><ul><li>∈ means is an element of.</li><li>∉ means is not an element of.</li><li>∪ means union.</li><li>∩ means intersection.</li><li>⊂ means is a subset of.</li></ul><p>The union combines elements of sets, while the intersection contains elements common to both sets.</p>`}]},
+{id:"physics",name:"Physics",emoji:"⚡",topics:[
+{id:"measurement",title:"Measurement",level:"Beginner",content:`<h2>Measurement</h2><p>Measurement is the process of comparing a physical quantity with an accepted standard unit.</p><h3>Fundamental quantities and SI units</h3><ul><li>Length — metre (m).</li><li>Mass — kilogram (kg).</li><li>Time — second (s).</li><li>Electric current — ampere (A).</li><li>Temperature — kelvin (K).</li><li>Amount of substance — mole (mol).</li><li>Luminous intensity — candela (cd).</li></ul><div class="example-box"><strong>Example:</strong><p>The SI unit of length is the metre, while the SI unit of mass is the kilogram.</p></div>`},
+{id:"motion",title:"Motion",level:"Beginner",content:`<h2>Motion</h2><p>Motion is the change in position of an object with time relative to a reference point.</p><h3>Important terms</h3><ul><li>Distance: total length of the path travelled.</li><li>Displacement: change in position in a particular direction.</li><li>Speed: distance travelled per unit time.</li><li>Velocity: displacement per unit time.</li><li>Acceleration: rate of change of velocity.</li></ul><div class="example-box"><strong>Worked example:</strong><p>A car travels 100 metres in 20 seconds. Speed = distance ÷ time = 100 ÷ 20 = <b>5 m/s</b>.</p></div>`},
+{id:"force",title:"Force and Motion",level:"Beginner",content:`<h2>Force and Motion</h2><p>A force is a push or pull that can change or try to change the state of rest or uniform motion of an object.</p><h3>Newton's laws of motion</h3><ol><li>An object remains at rest or in uniform straight-line motion unless acted upon by a resultant external force.</li><li>The rate of change of momentum is proportional to the applied resultant force and occurs in its direction. For constant mass, F = ma.</li><li>For every action, there is an equal and opposite reaction.</li></ol><div class="example-box"><strong>Worked example:</strong><p>A 2 kg object accelerates at 3 m/s². F = ma = 2 × 3 = <b>6 N</b>.</p></div>`},
+{id:"energy",title:"Work, Energy and Power",level:"Beginner",content:`<h2>Work, Energy and Power</h2><p>Work is done when a force causes displacement in its direction.</p><ul><li>Work = force × distance moved in the direction of force.</li><li>Kinetic energy = ½mv².</li><li>Gravitational potential energy = mgh.</li><li>Power = work done ÷ time taken.</li></ul><div class="example-box"><strong>Example:</strong><p>A force of 10 N moves an object 4 m in the force direction. Work = 10 × 4 = <b>40 J</b>.</p></div>`}]},
+{id:"chemistry",name:"Chemistry",emoji:"🧪",topics:[
+{id:"matter",title:"Nature of Matter",level:"Beginner",content:`<h2>Nature of Matter</h2><p>Matter is anything that has mass and occupies space.</p><h3>States of matter</h3><ul><li>Solid: has a fixed shape and fixed volume.</li><li>Liquid: has a fixed volume but takes the shape of its container.</li><li>Gas: has no fixed shape or volume.</li></ul><p>Matter is made up of tiny particles. Their arrangement and movement help explain the properties of each state.</p>`},
+{id:"atom",title:"Atomic Structure",level:"Beginner",content:`<h2>Atomic Structure</h2><p>An atom is the smallest particle of an element that takes part in a chemical reaction.</p><h3>Subatomic particles</h3><ul><li>Proton: positive charge, found in the nucleus.</li><li>Neutron: no charge, found in the nucleus.</li><li>Electron: negative charge, found around the nucleus.</li></ul><div class="example-box"><strong>Important:</strong><p>Atomic number = number of protons. In a neutral atom, the number of electrons equals the number of protons. Mass number = protons + neutrons.</p></div>`},
+{id:"periodic",title:"Periodic Table",level:"Beginner",content:`<h2>Periodic Table</h2><p>The periodic table arranges chemical elements according to increasing atomic number and repeating chemical properties.</p><ul><li>Horizontal rows are called periods.</li><li>Vertical columns are called groups.</li><li>Elements in the same group often have similar chemical properties.</li><li>Metals are generally found on the left and centre.</li><li>Non-metals are generally found on the right.</li></ul>`},
+{id:"bonding",title:"Chemical Bonding",level:"Beginner",content:`<h2>Chemical Bonding</h2><p>Chemical bonding is the force that holds atoms or ions together in a substance.</p><h3>Main types</h3><ul><li>Ionic bonding: attraction between oppositely charged ions, usually formed by electron transfer.</li><li>Covalent bonding: atoms share pairs of electrons.</li><li>Metallic bonding: attraction between positive metal ions and delocalised electrons.</li></ul><div class="example-box"><strong>Example:</strong><p>Sodium chloride is an ionic compound. Water contains covalent bonds.</p></div>`}]},
+{id:"biology",name:"Biology",emoji:"🧬",topics:[
+{id:"cell",title:"The Cell",level:"Beginner",content:`<h2>The Cell</h2><p>The cell is the basic structural and functional unit of life. All living organisms are made up of one or more cells.</p><h3>Cell structures and functions</h3><ul><li>Cell membrane: controls movement of substances into and out of the cell.</li><li>Cytoplasm: where many chemical reactions take place.</li><li>Nucleus: contains genetic material and controls cell activities.</li><li>Mitochondrion: releases energy through aerobic respiration.</li><li>Ribosome: makes proteins.</li><li>Cell wall: supports and protects plant cells.</li><li>Chloroplast: contains chlorophyll for photosynthesis.</li><li>Vacuole: stores cell sap in plant cells.</li></ul><div class="example-box"><strong>JAMB tip:</strong><p>Plant cells usually have a cell wall and chloroplasts. Animal cells do not have these structures.</p></div>`},
+{id:"nutrition",title:"Nutrition",level:"Beginner",content:`<h2>Nutrition</h2><p>Nutrition is the process by which organisms obtain and use food for energy, growth, repair and maintenance.</p><h3>Types of nutrition</h3><ul><li>Autotrophic nutrition: organisms make their own food, for example green plants.</li><li>Heterotrophic nutrition: organisms obtain food from other organisms.</li></ul><h3>Photosynthesis</h3><p>Photosynthesis is the process by which green plants use light energy to make glucose from carbon dioxide and water, releasing oxygen.</p><div class="example-box"><strong>Word equation:</strong><p>Carbon dioxide + water → glucose + oxygen (in the presence of light and chlorophyll).</p></div>`},
+{id:"ecology",title:"Ecology",level:"Beginner",content:`<h2>Ecology</h2><p>Ecology is the study of how organisms interact with one another and with their environment.</p><h3>Important terms</h3><ul><li>Habitat: the place where an organism lives.</li><li>Population: organisms of the same species living in an area.</li><li>Community: populations of different species living together.</li><li>Ecosystem: a community and its physical environment.</li><li>Food chain: a sequence showing how energy passes between organisms.</li></ul><div class="example-box"><strong>Example food chain:</strong><p>Grass → Grasshopper → Frog → Snake.</p></div>`},
+{id:"reproduction",title:"Reproduction",level:"Beginner",content:`<h2>Reproduction</h2><p>Reproduction is the biological process by which organisms produce offspring of their own kind.</p><h3>Types</h3><ul><li>Asexual reproduction: involves one parent and usually produces genetically similar offspring.</li><li>Sexual reproduction: involves the fusion of male and female gametes.</li></ul><p>In flowering plants, pollination is the transfer of pollen grains from the anther to the stigma.</p>`}]},
+{id:"agric",name:"Agricultural Science",emoji:"🌱",topics:[
+{id:"soil",title:"Soil Science",level:"Beginner",content:`<h2>Soil Science</h2><p>Soil is the upper layer of the earth in which plants grow. It contains mineral particles, organic matter, water and air.</p><h3>Types of soil</h3><ul><li>Sandy soil: large particles and good drainage, but usually holds little water.</li><li>Clay soil: very small particles and high water-holding capacity.</li><li>Loamy soil: a mixture of sand, silt and clay; generally suitable for crop production.</li></ul>`},
+{id:"farmtools",title:"Farm Tools",level:"Beginner",content:`<h2>Farm Tools</h2><p>Farm tools are equipment used to carry out agricultural operations.</p><ul><li>Cutlass: clearing and cutting vegetation.</li><li>Hoe: making ridges and removing weeds.</li><li>Rake: gathering leaves and levelling soil.</li><li>Watering can: applying water to plants.</li><li>Shovel: digging and moving soil.</li></ul><p>Proper maintenance helps farm tools last longer and remain safe to use.</p>`},
+{id:"crop",title:"Crop Production",level:"Beginner",content:`<h2>Crop Production</h2><p>Crop production involves growing plants for food, raw materials and other uses.</p><h3>Basic stages</h3><ol><li>Land preparation.</li><li>Seed selection and planting.</li><li>Weed and pest management.</li><li>Fertiliser application where needed.</li><li>Harvesting and storage.</li></ol>`}]},
+{id:"geography",name:"Geography",emoji:"🌍",topics:[
+{id:"earth",title:"The Earth",level:"Beginner",content:`<h2>The Earth</h2><p>Earth is the third planet from the Sun and the only known planet that supports life.</p><h3>Shape and movements</h3><ul><li>Rotation: the Earth spins on its axis, taking about 24 hours. It causes day and night.</li><li>Revolution: the Earth moves around the Sun, taking about 365¼ days. Together with the tilt of Earth's axis, it is associated with the seasons.</li></ul>`},
+{id:"weather",title:"Weather and Climate",level:"Beginner",content:`<h2>Weather and Climate</h2><p>Weather is the condition of the atmosphere at a particular place and time. Climate is the average weather condition of a place over a long period.</p><h3>Elements</h3><ul><li>Temperature.</li><li>Rainfall.</li><li>Humidity.</li><li>Wind.</li><li>Air pressure.</li><li>Cloud cover.</li></ul>`},
+{id:"map",title:"Map Reading",level:"Beginner",content:`<h2>Map Reading</h2><p>A map is a representation of the whole or part of the Earth's surface drawn to scale on a flat surface.</p><h3>Important map features</h3><ul><li>Scale: shows the relationship between map distance and ground distance.</li><li>Key or legend: explains symbols used on the map.</li><li>Direction: commonly shown with a north arrow.</li><li>Contour lines: join places of equal height above sea level.</li></ul>`}]},
+{id:"computer",name:"Computer Studies",emoji:"💻",topics:[
+{id:"computerbasics",title:"Computer Fundamentals",level:"Beginner",content:`<h2>Computer Fundamentals</h2><p>A computer is an electronic device that accepts data, processes it according to instructions, stores it and produces information.</p><h3>Basic operations</h3><ol><li>Input: entering data.</li><li>Processing: working on the data.</li><li>Output: presenting information.</li><li>Storage: keeping data for future use.</li></ol>`},
+{id:"hardware",title:"Computer Hardware",level:"Beginner",content:`<h2>Computer Hardware</h2><p>Hardware refers to the physical parts of a computer that can be seen and touched.</p><ul><li>Keyboard: input device.</li><li>Mouse: input device.</li><li>Monitor: output device.</li><li>Printer: output device.</li><li>Hard drive: storage device.</li><li>Processor: carries out instructions and calculations.</li></ul>`},
+{id:"software",title:"Computer Software",level:"Beginner",content:`<h2>Computer Software</h2><p>Software is a set of instructions that tells a computer what to do.</p><h3>Main types</h3><ul><li>System software: manages computer hardware and provides a platform for applications.</li><li>Application software: helps users perform tasks, such as writing documents or browsing the internet.</li></ul><p>An operating system is an example of system software.</p>`}]},
+{id:"furthermath",name:"Further Mathematics",emoji:"📐",topics:[
+{id:"functions",title:"Functions",level:"Beginner",content:`<h2>Functions</h2><p>A function is a relationship that assigns exactly one output to each input in its domain.</p><div class="example-box"><strong>Example:</strong><p>If f(x) = 2x + 3, then f(4) = 2(4) + 3 = <b>11</b>.</p></div><h3>Important terms</h3><ul><li>Domain: allowed input values.</li><li>Range: actual output values.</li><li>Independent variable: the input.</li><li>Dependent variable: the output.</li></ul>`},
+{id:"trigonometry",title:"Trigonometry",level:"Beginner",content:`<h2>Trigonometry</h2><p>Trigonometry studies relationships between angles and sides of triangles.</p><h3>Basic ratios in a right-angled triangle</h3><ul><li>sin θ = opposite ÷ hypotenuse.</li><li>cos θ = adjacent ÷ hypotenuse.</li><li>tan θ = opposite ÷ adjacent.</li></ul><div class="example-box"><strong>Remember:</strong><p>SOH CAH TOA is a useful way to remember the three ratios.</p></div>`},
+{id:"calculus",title:"Introduction to Calculus",level:"Beginner",content:`<h2>Introduction to Calculus</h2><p>Calculus is the branch of mathematics that studies change and accumulation.</p><ul><li>Differentiation helps find rates of change and gradients.</li><li>Integration can be used to find areas and accumulated quantities.</li></ul><div class="example-box"><strong>Simple example:</strong><p>If y = x², its derivative is dy/dx = 2x.</p></div>`}]}
+];
+const questions={
+english:[
+{q:"Choose the word closest in meaning to RAPID.",o:["Slow","Fast","Weak","Late"],a:1,e:"Rapid means fast or quick."},
+{q:"Which of these is a noun?",o:["Quickly","Beautiful","Teacher","Run"],a:2,e:"Teacher is a noun because it names a person."},
+{q:"Choose the opposite of ANCIENT.",o:["Old","Modern","Historic","Past"],a:1,e:"Modern is the opposite of ancient."},
+{q:"A group of words that expresses a complete thought is a ____.",o:["Phrase","Clause","Sentence","Syllable"],a:2,e:"A sentence expresses a complete thought."},
+{q:"Which word is correctly spelt?",o:["Accomodation","Acommodation","Accommodation","Acomodation"],a:2,e:"Accommodation is the correct spelling."}
+],
+mathematics:[
+{q:"Evaluate 2³.",o:["6","8","9","12"],a:1,e:"2³ = 2 × 2 × 2 = 8."},
+{q:"Solve x + 5 = 12.",o:["5","6","7","8"],a:2,e:"Subtract 5 from both sides: x = 7."},
+{q:"What is the value of 15% of 200?",o:["15","20","30","40"],a:2,e:"15/100 × 200 = 30."},
+{q:"What is the square root of 81?",o:["7","8","9","10"],a:2,e:"9 × 9 = 81."},
+{q:"Simplify 3a + 2a.",o:["5","5a","6a","a"],a:1,e:"Add the coefficients: 3a + 2a = 5a."}
+],
+physics:[
+{q:"What is the SI unit of force?",o:["Joule","Watt","Newton","Pascal"],a:2,e:"Force is measured in newtons (N)."},
+{q:"Which quantity is measured in metres per second?",o:["Speed","Force","Energy","Power"],a:0,e:"Speed is measured in metres per second (m/s)."},
+{q:"Which instrument measures temperature?",o:["Barometer","Thermometer","Ammeter","Voltmeter"],a:1,e:"A thermometer measures temperature."},
+{q:"What is the formula for force when mass and acceleration are known?",o:["F = m/a","F = ma","F = a/m","F = m + a"],a:1,e:"Newton's second law gives F = ma for constant mass."},
+{q:"Which form of energy does a moving object possess?",o:["Kinetic","Chemical","Nuclear","Potential only"],a:0,e:"A moving object possesses kinetic energy."}
+],
+chemistry:[
+{q:"What is the chemical symbol for oxygen?",o:["Ox","O","Oy","Og"],a:1,e:"The chemical symbol for oxygen is O."},
+{q:"Which particle has a negative charge?",o:["Proton","Neutron","Electron","Nucleus"],a:2,e:"An electron has a negative charge."},
+{q:"What is the pH of a neutral solution at 25°C?",o:["0","5","7","14"],a:2,e:"A neutral solution has pH 7 at 25°C."},
+{q:"Which of these is a noble gas?",o:["Oxygen","Nitrogen","Neon","Hydrogen"],a:2,e:"Neon is a noble gas in Group 18."},
+{q:"What is the formula of water?",o:["CO₂","H₂O","NaCl","O₂"],a:1,e:"Water contains two hydrogen atoms and one oxygen atom."}
+],
+biology:[
+{q:"What is the basic unit of life?",o:["Tissue","Organ","Cell","System"],a:2,e:"The cell is the basic structural and functional unit of life."},
+{q:"Which organelle is responsible for photosynthesis?",o:["Mitochondrion","Chloroplast","Nucleus","Ribosome"],a:1,e:"Chloroplasts contain chlorophyll for photosynthesis."},
+{q:"Which gas is released during photosynthesis?",o:["Nitrogen","Carbon dioxide","Oxygen","Hydrogen"],a:2,e:"Oxygen is released during photosynthesis."},
+{q:"The study of living organisms is called ____.",o:["Geology","Biology","Chemistry","Physics"],a:1,e:"Biology is the study of living organisms."},
+{q:"Which blood cells help defend the body against infection?",o:["Red blood cells","White blood cells","Platelets","Plasma"],a:1,e:"White blood cells help protect the body from infection."}
+],
+agric:[
+{q:"Which soil type generally has the best balance for crop production?",o:["Pure sand","Loamy soil","Gravel","Rock"],a:1,e:"Loamy soil usually has a useful balance of drainage and water retention."},
+{q:"Which tool is commonly used for weeding?",o:["Hoe","Ruler","Compass","Thermometer"],a:0,e:"A hoe is commonly used for weeding."},
+{q:"The rearing of fish is called ____.",o:["Apiculture","Aquaculture","Horticulture","Silviculture"],a:1,e:"Aquaculture is the farming of aquatic organisms, including fish."},
+{q:"Which of these is a farm input?",o:["Fertiliser","Television","Radio","Mobile phone"],a:0,e:"Fertiliser is an agricultural input."},
+{q:"The process of gathering mature crops is called ____.",o:["Planting","Harvesting","Irrigation","Germination"],a:1,e:"Harvesting is the gathering of mature crops."}
+],
+geography:[
+{q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Jupiter","Mercury"],a:1,e:"Mars is commonly called the Red Planet."},
+{q:"What causes day and night?",o:["Revolution","Rotation","Rainfall","Gravity alone"],a:1,e:"Earth's rotation causes day and night."},
+{q:"A map scale shows the relationship between ____.",o:["Map and ground distance","Rain and wind","Height and temperature","Population and area"],a:0,e:"A map scale compares map distance with actual ground distance."},
+{q:"Which instrument measures rainfall?",o:["Rain gauge","Barometer","Thermometer","Wind vane"],a:0,e:"A rain gauge measures rainfall."},
+{q:"Lines joining places of equal height are called ____.",o:["Isobars","Contours","Latitudes","Longitudes"],a:1,e:"Contour lines join places of equal height."}
+],
+computer:[
+{q:"Which of these is an input device?",o:["Monitor","Printer","Keyboard","Speaker"],a:2,e:"A keyboard is used to enter data."},
+{q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Utility","Central Program User","Control Processing Use"],a:0,e:"CPU means Central Processing Unit."},
+{q:"Which is an example of system software?",o:["Operating system","Presentation slide","Photo","Document"],a:0,e:"An operating system is system software."},
+{q:"Which device produces a hard copy?",o:["Monitor","Printer","Mouse","Microphone"],a:1,e:"A printer produces a hard copy."},
+{q:"The smallest unit of data in computing is a ____.",o:["Byte","Bit","File","Folder"],a:1,e:"A bit is a binary digit, either 0 or 1."}
+],
+furthermath:[
+{q:"What is the derivative of x²?",o:["x","2x","x³","2"],a:1,e:"Using the power rule, the derivative of x² is 2x."},
+{q:"sin 30° is equal to ____.",o:["0","1/2","1","√3/2"],a:1,e:"sin 30° = 1/2."},
+{q:"If f(x) = x + 4, find f(3).",o:["3","4","7","12"],a:2,e:"Substitute x = 3: f(3) = 3 + 4 = 7."},
+{q:"What is the gradient of y = 3x + 2?",o:["2","3","5","x"],a:1,e:"In y = mx + c, the gradient is m, which is 3."},
+{q:"The integral of 2x with respect to x is ____.",o:["2","x² + C","2x² + C","x + C"],a:1,e:"The integral of 2x is x² + C."}
+]
+};
+const STORAGE_KEY="j400plus_progress_v1";
+let state={completed:[],started:[],points:0,streak:0,lastStudy:""};
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(saved)state={...state,...saved}}catch(e){}
+let currentSubject="english",currentTopic=null,cbtQuestions=[],cbtIndex=0,cbtAnswers=[],cbtSubject="english";
+const $=id=>document.getElementById(id);
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
+function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
+function getSubject(id){return subjects.find(s=>s.id===id)}
+function getTopic(subjectId,topicId){const s=getSubject(subjectId);return s&&s.topics.find(t=>t.id===topicId)}
+function markStarted(subjectId,topicId){const key=subjectId+":"+topicId;if(!state.started.includes(key))state.started.push(key);state.lastStudy=new Date().toDateString();saveState();renderDashboard()}
+function markCompleted(subjectId,topicId){const key=subjectId+":"+topicId;if(!state.completed.includes(key)){state.completed.push(key);state.points+=10;saveState();renderDashboard();showToast("Topic completed! +10 points ⭐")}else showToast("You have already completed this topic.")}
+function go(page){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=$(page+"-view");if(target)target.classList.add("active");document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("sidebar").classList.remove("open");if(page==="study")renderSubjectCards("study-subject-cards");if(page==="dashboard")renderDashboard();window.scrollTo({top:0,behavior:"smooth"})}
+function renderSubjectCards(targetId){const container=$(targetId);if(!container)return;container.innerHTML=subjects.map(s=>`<button class="subject-card" data-subject="${s.id}"><span class="subject-emoji">${s.emoji}</span><h3>${s.name}</h3><p>${s.topics.length} starter topics</p><div class="progress-track"><div class="progress-fill" style="width:${Math.round(s.topics.filter(t=>state.completed.includes(s.id+":"+t.id)).length/s.topics.length*100)}%"></div></div></button>`).join("");container.querySelectorAll("[data-subject]").forEach(b=>b.addEventListener("click",()=>openSubject(b.dataset.subject)))}
+function renderSubjectNav(){const el=$("subject-list");el.innerHTML=subjects.map(s=>`<button class="nav-btn" data-subject-nav="${s.id}"><span class="side-icon">${s.emoji}</span>${s.name}</button>`).join("");el.querySelectorAll("[data-subject-nav]").forEach(b=>b.addEventListener("click",()=>{go("study");openSubject(b.dataset.subjectNav)}))}
+function openSubject(id){currentSubject=id;const s=getSubject(id);if(!s)return;$("lesson-area").classList.remove("hidden");$("topic-list-title").textContent=s.name+" Topics";$("lesson-subject-name").textContent=s.name;$("lesson-subtitle").textContent="Choose a topic to begin";$("topic-list").innerHTML=s.topics.map(t=>`<button class="topic-item" data-topic="${t.id}">${t.title}<small>${state.completed.includes(id+":"+t.id)?"✓ Completed":"Not completed"} · ${t.level}</small></button>`).join("");$("topic-list").querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>openTopic(id,b.dataset.topic)));$("lesson-content").innerHTML='<div class="empty-state">Choose a topic from the list to start learning.</div>';$("topic-quiz-area").innerHTML="";$("lesson-area").scrollIntoView({behavior:"smooth",block:"start"})}
+function openTopic(subjectId,topicId){const t=getTopic(subjectId,topicId),s=getSubject(subjectId);if(!t||!s)return;currentTopic=topicId;markStarted(subjectId,topicId);$("lesson-subject-name").textContent=s.name;$("lesson-subtitle").textContent=t.title+" · "+t.level;$("lesson-content").innerHTML=t.content+`<div class="example-box"><strong>Study reminder</strong><p>Read the explanation, understand the examples, then try the practice questions below.</p></div>`;$("topic-list").querySelectorAll(".topic-item").forEach(b=>b.classList.toggle("active",b.dataset.topic===topicId));renderTopicQuiz(subjectId,topicId)}
+function renderTopicQuiz(subjectId,topicId){const qs=questions[subjectId]||[];const chosen=qs.slice(0,3);if(!chosen.length){$("topic-quiz-area").innerHTML='<p style="font-size:12px;color:var(--muted)">Practice questions for this topic will be added here.</p><button class="primary-btn" id="complete-topic">Mark topic as completed</button>';$("complete-topic").addEventListener("click",()=>markCompleted(subjectId,topicId));return}
+$("topic-quiz-area").innerHTML='<div class="panel-heading"><div><h2>Quick practice</h2><p>Answer these questions to check your understanding.</p></div></div>'+chosen.map((q,i)=>`<div class="quiz-question" data-quiz="${i}"><h4>${i+1}. ${q.q}</h4>${q.o.map((o,j)=>`<label class="option-label"><input type="radio" name="topicq${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}<div class="result-note" id="topic-result-${i}"></div></div>`).join("")+'<button class="primary-btn" id="check-topic-quiz">Check answers</button> <button class="secondary-btn" id="complete-topic">Mark topic completed</button>';
+$("check-topic-quiz").addEventListener("click",()=>{let score=0;chosen.forEach((q,i)=>{const selected=document.querySelector(`input[name="topicq${i}"]:checked`),result=$("topic-result-"+i);result.className="result-note show "+(selected&&Number(selected.value)===q.a?"correct":"wrong");if(selected&&Number(selected.value)===q.a){score++;result.textContent="Correct! "+q.e}else result.textContent="Not quite. "+q.e});if(score){state.points+=score*2;saveState();renderDashboard()}showToast("You scored "+score+" out of "+chosen.length)});$("complete-topic").addEventListener("click",()=>markCompleted(subjectId,topicId))}
+function renderDashboard(){$("topics-completed").textContent=state.completed.length;$("total-points").textContent=state.points;$("topics-started").textContent=state.started.length;$("study-streak").textContent=state.streak+" days";const total=subjects.reduce((n,s)=>n+s.topics.length,0),level=Math.floor(state.points/100)+1;$("level-name").textContent=level===1?"Beginner":"Level "+level;$("level-points").textContent=state.points+" points";$("level-progress").style.width=(state.points%100)+"%";$("progress-list").innerHTML=subjects.map(s=>{const done=s.topics.filter(t=>state.completed.includes(s.id+":"+t.id)).length;return `<div class="subject-progress-row"><span>${s.emoji} ${s.name}</span><strong>${done}/${s.topics.length}</strong></div><div class="progress-track"><div class="progress-fill" style="width:${s.topics.length?done/s.topics.length*100:0}%"></div></div>`}).join("");renderSubjectCards("all-subjects")}
+function populateSelects(){const options=subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");$("ai-subject").innerHTML=options;$("cbt-subject").innerHTML=options}
+function addBubble(textContent,type){const bubble=document.createElement("div");bubble.className="chat-bubble "+type;bubble.textContent=textContent;$("chat-messages").appendChild(bubble);$("chat-messages").scrollTop=$("chat-messages").scrollHeight}
+function answerStudyQuestion(question,subjectId){const s=getSubject(subjectId),q=question.toLowerCase();if(!s)return"I could not identify that subject. Please choose a subject first.";if(q.includes("topic")||q.includes("start")||q.includes("teach me"))return"Let's study "+s.name+". Here are the starter topics:\n\n"+s.topics.map((t,i)=>(i+1)+". "+t.title).join("\n")+"\n\nOpen Study Subjects to read a full lesson. Which topic should we focus on?";if(q.includes("question")||q.includes("practice")||q.includes("quiz")){const qs=questions[subjectId]||[];return"Here is a practice question:\n\n"+(qs[0]?qs[0].q+"\nA. "+qs[0].o[0]+"\nB. "+qs[0].o[1]+"\nC. "+qs[0].o[2]+"\nD. "+qs[0].o[3]:"Practice questions are being prepared for this subject.")+"\n\nTry answering it, then open Test CBT for more practice."}if(q.includes("example")||q.includes("explain")||q.includes("meaning")){const topic=s.topics.find(t=>q.includes(t.title.toLowerCase().split(" ")[0]))||s.topics[0];const temp=document.createElement("div");temp.innerHTML=topic.content;return"Let's use "+topic.title+" in "+s.name+".\n\n"+temp.innerText.replace(/\n{3,}/g,"\n\n")+"\n\nYou can open Study Subjects to read this lesson and practise."}return"I can help you study "+s.name+". Try asking me to teach you a topic, explain a concept in simple steps, give a worked example or create practice questions.\n\nFor full lessons, open Study Subjects and select a topic.\n\nNote: this is a local preview, not a live ChatGPT connection yet."}
+$("chat-form").addEventListener("submit",e=>{e.preventDefault();const input=$("chat-input"),message=input.value.trim();if(!message)return;addBubble(message,"user");input.value="";const reply=answerStudyQuestion(message,$("ai-subject").value);setTimeout(()=>addBubble(reply,"bot"),250)});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("chat-input").value=b.dataset.prompt;$("chat-input").focus()}));
+$("ask-ai-from-lesson").addEventListener("click",()=>{go("learning-ai");const t=currentTopic?getTopic(currentSubject,currentTopic):null;if(t)$("chat-input").value="Please explain "+t.title+" in "+getSubject(currentSubject).name+" in simple steps."});
+function startCBT(){cbtSubject=$("cbt-subject").value;cbtQuestions=[...(questions[cbtSubject]||[])];cbtIndex=0;cbtAnswers=Array(cbtQuestions.length).fill(null);$("cbt-setup").classList.add("hidden");$("cbt-area").classList.remove("hidden");$("cbt-subject-title").textContent=getSubject(cbtSubject).name+" CBT";$("cbt-result").classList.add("hidden");renderCBTQuestion()}
+function renderCBTQuestion(){const q=cbtQuestions[cbtIndex];if(!q){finishCBT();return}$("cbt-counter").textContent="Question "+(cbtIndex+1)+" of "+cbtQuestions.length;$("cbt-progress").style.width=((cbtIndex+1)/cbtQuestions.length*100)+"%";$("cbt-question").textContent=q.q;$("cbt-options").innerHTML=q.o.map((o,i)=>`<button class="cbt-option ${cbtAnswers[cbtIndex]===i?"selected":""}" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");$("cbt-options").querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{cbtAnswers[cbtIndex]=Number(b.dataset.answer);renderCBTQuestion()}));$("cbt-next").textContent=cbtIndex===cbtQuestions.length-1?"Finish test":"Next question →"}
+function finishCBT(){const score=cbtQuestions.reduce((n,q,i)=>n+(cbtAnswers[i]===q.a?1:0),0);state.points+=score*3;saveState();renderDashboard();$("cbt-question").textContent="Test completed!";$("cbt-options").innerHTML="";$("cbt-next").classList.add("hidden");$("cbt-result").classList.remove("hidden");$("cbt-result").innerHTML=`<div class="example-box"><h2>Your result</h2><p>You scored <strong>${score} out of ${cbtQuestions.length}</strong>.</p><p>Percentage: <strong>${Math.round(score/cbtQuestions.length*100)}%</strong></p><p style="margin-top:8px">You earned ${score*3} points. Review your mistakes and keep practising.</p></div><button class="primary-btn" id="restart-cbt">Try again</button>`;$("restart-cbt").addEventListener("click",()=>{$("cbt-next").classList.remove("hidden");$("cbt-area").classList.add("hidden");$("cbt-setup").classList.remove("hidden")})}
+$("start-cbt").addEventListener("click",startCBT);
+$("cbt-next").addEventListener("click",()=>{if(cbtIndex<cbtQuestions.length-1){cbtIndex++;renderCBTQuestion()}else finishCBT()});
+$("cbt-exit").addEventListener("click",()=>{$("cbt-area").classList.add("hidden");$("cbt-setup").classList.remove("hidden");$("cbt-next").classList.remove("hidden")});
+$("start-btn").addEventListener("click",()=>{$("intro-screen").classList.remove("active");$("app").classList.add("active");renderDashboard();window.scrollTo(0,0)});
+$("menu-toggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+renderSubjectNav();populateSelects();renderSubjectCards("all-subjects");renderSubjectCards("study-subject-cards");renderDashboard();
+})();
+</script>
 </body>
 </html>
