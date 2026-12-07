@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>j400+ | Aim for 400+</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- INTRO SCREEN -->
+  <div id="intro-screen" class="screen active">
+    <div class="intro-content">
+      <div class="jumping-boy">
+        <div class="boy">
+          <div class="head"></div>
+          <div class="body"></div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+      <h1 class="logo">j<span>400</span>+</h1>
+      <p class="tagline">Master Science. Score 400+.</p>
+      <button id="start-btn" class="btn primary large">Start Learning</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="screen">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">j<span>400</span>+</div>
+      <div class="welcome">Welcome to j400+</div>
+      <nav class="top-nav">
+        <button class="nav-btn active" data-view="dashboard">Ranking</button>
+        <button class="nav-btn" data-view="cbt">TEST CBT</button>
+      </nav>
+      <div class="user-stats">
+        <span id="user-score">0 pts</span>
+        <span id="user-streak">🔥 0</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">Study</div>
+        <ul id="subject-list" class="subject-list">
+          <!-- Subjects injected by JS -->
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard / Ranking View -->
+        <section id="dashboard-view" class="view active">
+          <div class="section-header">
+            <h2>Leaderboard</h2>
+            <p>Ranked by total correct answers + consistency streak</p>
+          </div>
+          <div class="ranking-card">
+            <div class="ranking-header">
+              <span>#</span>
+              <span>User</span>
+              <span>Correct</span>
+              <span>Streak</span>
+              <span>Level</span>
+            </div>
+            <div id="ranking-list" class="ranking-list">
+              <!-- Ranking rows injected -->
+            </div>
+          </div>
+          <div class="your-progress">
+            <h3>Your Progress</h3>
+            <div class="progress-stats">
+              <div class="stat-box">
+                <div class="stat-value" id="total-correct">0</div>
+                <div class="stat-label">Questions Correct</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="topics-passed">0</div>
+                <div class="stat-label">Topics Mastered</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="current-streak">0</div>
+                <div class="stat-label">Day Streak</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Study View -->
+        <section id="study-view" class="view">
+          <div id="topic-list-container">
+            <div class="section-header">
+              <h2 id="subject-title">Select a Subject</h2>
+              <p id="subject-desc">Choose a topic to begin mastering for 400+</p>
+            </div>
+            <div id="topics-grid" class="topics-grid">
+              <!-- Topics injected -->
+            </div>
+          </div>
+
+          <div id="lesson-container" class="hidden">
+            <button class="back-btn" id="back-to-topics">← Back to Topics</button>
+            <div class="lesson-header">
+              <h2 id="lesson-title"></h2>
+              <span class="badge">400+ Focus</span>
+            </div>
+            <div id="lesson-content" class="lesson-content">
+              <!-- Detailed teaching content -
+... 
