@@ -4,15 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>j400+ | Aim for 400+</title>
+  <meta name="theme-color" content="#1261d6">
+  <title>j400+ | Master Science. Score 400+.</title>
+
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
+  <!-- INTRO SCREEN -->
   <section id="intro-screen" class="screen active">
     <div class="intro-content">
+
       <div class="jumping-boy">
         <div class="boy">
           <div class="head"></div>
@@ -28,150 +32,297 @@
       <h1 class="logo">j<span>400</span>+</h1>
       <p class="tagline">Master Science. Score 400+.</p>
 
-      <button id="start-btn"
-        class="btn primary large"
-        type="button"
-        onclick="startLearningNow()">
+      <button id="start-btn" class="start-btn" type="button">
         Start Learning
+        <span>→</span>
       </button>
+
+      <p class="intro-note">Your journey to excellence starts here.</p>
     </div>
   </section>
 
-  <div id="app" class="screen">
+  <!-- MAIN APPLICATION -->
+  <section id="app" class="screen">
 
+    <!-- HEADER -->
     <header class="topbar">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+        ☰
+      </button>
+
       <div class="brand">j<span>400</span>+</div>
-      <div class="welcome">Welcome to j400+</div>
 
-      <nav class="top-nav">
-        <button class="nav-btn active" data-view="dashboard" type="button">Ranking</button>
-        <button class="nav-btn" data-view="cbt" type="button">TEST CBT</button>
-      </nav>
-
-      <div class="user-stats">
-        <span id="user-score">0 pts</span>
-        <span id="user-streak">🔥 0</span>
+      <div class="header-right">
+        <span id="header-points">0 pts</span>
+        <span id="header-level">Level 1</span>
       </div>
     </header>
 
-    <div class="layout">
+    <div class="app-layout">
 
-      <aside class="sidebar">
-        <div class="sidebar-header">Study subjects</div>
-        <ul id="subject-list" class="subject-list"></ul>
+      <!-- SIDEBAR -->
+      <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-welcome">
+          <h2>Welcome to j400+</h2>
+          <p>Choose your target and start learning.</p>
+        </div>
+
+        <div class="sidebar-heading">STUDY</div>
+
+        <nav id="subject-list" class="subject-list">
+          <!-- Subjects added by App.js -->
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="side-link active" data-page="dashboard">
+          🏆 Ranking
+        </button>
+
+        <button class="side-link" data-page="cbt">
+          📝 TEST CBT
+        </button>
+
+        <div class="sidebar-footer">
+          <strong>j400+</strong>
+          <p>Master Science. Score 400+.</p>
+        </div>
+
       </aside>
 
+      <!-- MAIN CONTENT -->
       <main class="main-content">
 
+        <!-- DASHBOARD -->
         <section id="dashboard-view" class="view active">
-          <div class="section-header">
-            <h2>Leaderboard</h2>
-            <p>Ranked by correct answers. Your progress is saved on this device.</p>
-          </div>
 
-          <div class="ranking-card">
-            <div class="ranking-header">
-              <span>#</span>
-              <span>User</span>
-              <span>Correct</span>
-              <span>Streak</span>
-              <span>Level</span>
-            </div>
-            <div id="ranking-list" class="ranking-list"></div>
-          </div>
-
-          <div class="your-progress">
-            <h3>Your Progress</h3>
-            <div class="progress-stats">
-              <div class="stat-box">
-                <div class="stat-value" id="total-correct">0</div>
-                <div class="stat-label">Questions Correct</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-value" id="topics-passed">0</div>
-                <div class="stat-label">Topics Mastered</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-value" id="current-streak">0</div>
-                <div class="stat-label">Day Streak</div>
-              </div>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR PERFORMANCE</p>
+              <h1>Ranking</h1>
+              <p>Keep learning, keep passing and climb the rankings.</p>
             </div>
           </div>
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <span class="stat-icon">⭐</span>
+              <p>Total Points</p>
+              <h2 id="dashboard-points">0</h2>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">📚</span>
+              <p>Topics Passed</p>
+              <h2 id="dashboard-passed">0</h2>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">🔥</span>
+              <p>Study Streak</p>
+              <h2 id="dashboard-streak">0</h2>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">🏅</span>
+              <p>Current Level</p>
+              <h2 id="dashboard-level">1</h2>
+            </div>
+
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h2>Leaderboard</h2>
+                <p>Students ranked by their learning achievements.</p>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <div class="ranking-header">
+                <span>Rank</span>
+                <span>Student</span>
+                <span>Passed</span>
+                <span>Points</span>
+                <span>Level</span>
+              </div>
+
+              <div id="ranking-list"></div>
+            </div>
+
+            <p class="small-note">
+              Guest mode: this leaderboard is currently local to this device.
+              Online student rankings will be added with Firebase.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <h2>Your learning progress</h2>
+            <p id="progress-description">Start studying to build your progress.</p>
+            <div class="progress-track">
+              <div id="progress-bar"></div>
+            </div>
+            <span id="progress-percentage">0% completed</span>
+          </div>
+
         </section>
 
+        <!-- STUDY VIEW -->
         <section id="study-view" class="view">
+
           <div id="topic-list-container">
-            <div class="section-header">
-              <h2 id="subject-title">Select a Subject</h2>
-              <p id="subject-desc">Choose a topic to begin mastering for 400+</p>
+
+            <button class="back-dashboard" id="back-dashboard">
+              ← Dashboard
+            </button>
+
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">JAMB SYLLABUS</p>
+                <h1 id="subject-title">Study</h1>
+                <p id="subject-description">
+                  Choose a topic to begin.
+                </p>
+              </div>
             </div>
-            <div id="topics-grid" class="topics-grid"></div>
+
+            <div class="content-card">
+              <h2>Study Topics</h2>
+              <div id="topics-grid" class="topics-grid"></div>
+            </div>
+
           </div>
 
+          <!-- LESSON -->
           <div id="lesson-container" class="hidden">
-            <button class="back-btn" id="back-to-topics" type="button">
+
+            <button id="back-to-topics" class="back-dashboard">
               ← Back to Topics
             </button>
 
-            <div class="lesson-header">
-              <h2 id="lesson-title"></h2>
-              <span class="badge">400+ Focus</span>
+            <div class="lesson-top">
+              <p class="eyebrow">YOUR STUDY SESSION</p>
+              <h1 id="lesson-title"></h1>
+              <span class="lesson-badge">400+ FOCUS</span>
             </div>
 
-            <div id="lesson-content" class="lesson-content"></div>
+            <article id="lesson-content" class="lesson-content">
+            </article>
 
-            <button id="lesson-done" class="btn primary" type="button">
-              Mark topic as mastered
-            </button>
+            <div class="understanding-card">
+              <h2>Have you understood this topic?</h2>
+              <p>Choose honestly so j400+ can guide your learning.</p>
+
+              <div class="understanding-buttons">
+                <button id="understand-btn" class="understand-btn">
+                  ✓ I Understand
+                </button>
+
+                <button id="dont-understand-btn" class="dont-understand-btn">
+                  ↻ I Don't Understand
+                </button>
+              </div>
+            </div>
+
           </div>
+
+          <!-- TOPIC TEST -->
+          <div id="topic-test-container" class="hidden">
+
+            <button id="back-to-lesson" class="back-dashboard">
+              ← Back to Lesson
+            </button>
+
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">TOPIC ASSESSMENT</p>
+                <h1>Test Your Understanding</h1>
+                <p>20 questions based on the lesson you studied.</p>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <div class="quiz-meta">
+                <span id="topic-question-number">Question 1 of 20</span>
+                <span id="topic-question-score">Score: 0</span>
+              </div>
+
+              <div class="progress-track">
+                <div id="topic-quiz-progress"></div>
+              </div>
+
+              <h2 id="topic-question"></h2>
+
+              <div id="topic-options" class="quiz-options"></div>
+
+              <p id="topic-feedback" aria-live="polite"></p>
+
+              <button id="topic-next" class="action-btn" disabled>
+                Next Question →
+              </button>
+            </div>
+
+          </div>
+
         </section>
 
+        <!-- CBT VIEW -->
         <section id="cbt-view" class="view">
-          <div class="section-header">
-            <h2>Practice CBT</h2>
-            <p>Answer the questions and check your score.</p>
+
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">EXAMINATION CENTRE</p>
+              <h1>TEST CBT</h1>
+              <p>Practise your examination skills.</p>
+            </div>
           </div>
 
-          <div class="cbt-card">
-            <div class="cbt-meta">
+          <div id="cbt-home" class="content-card">
+            <h2>Choose your CBT subject</h2>
+            <p>Select a subject to begin a practice examination.</p>
+
+            <div id="cbt-subjects" class="cbt-subject-grid"></div>
+          </div>
+
+          <div id="cbt-exam" class="content-card hidden">
+            <button id="exit-cbt" class="back-dashboard">
+              ← Exit Examination
+            </button>
+
+            <div class="quiz-meta">
               <span id="cbt-counter">Question 1</span>
-              <span id="cbt-score">Score: 0</span>
+              <span id="cbt-timer">00:00</span>
             </div>
 
-            <h3 id="cbt-question">Press Start Test to begin.</h3>
-            <div id="cbt-options" class="cbt-options"></div>
-            <p id="cbt-feedback" class="feedback" aria-live="polite"></p>
+            <h2 id="cbt-question"></h2>
 
-            <div class="cbt-actions">
-              <button id="cbt-start" class="btn primary" type="button">Start Test</button>
-              <button id="cbt-next" class="btn secondary" type="button" disabled>Next Question</button>
-            </div>
+            <div id="cbt-options" class="quiz-options"></div>
+
+            <p id="cbt-feedback" aria-live="polite"></p>
+
+            <button id="cbt-next" class="action-btn" disabled>
+              Next Question →
+            </button>
           </div>
+
+          <div id="cbt-result" class="content-card hidden">
+            <h2>Examination Completed</h2>
+            <h1 id="cbt-final-score">0%</h1>
+            <p id="cbt-result-description"></p>
+            <button id="cbt-restart" class="action-btn">
+              Try Another Test
+            </button>
+          </div>
+
         </section>
 
       </main>
     </div>
-  </div>
+  </section>
 
-  <script>
-    function startLearningNow() {
-      var intro = document.getElementById('intro-screen');
-      var app = document.getElementById('app');
-      var dashboard = document.getElementById('dashboard-view');
-
-      if (intro) intro.classList.remove('active');
-      if (app) app.classList.add('active');
-
-      document.querySelectorAll('.view').forEach(function(view) {
-        view.classList.remove('active');
-      });
-
-      if (dashboard) dashboard.classList.add('active');
-
-      window.scrollTo(0, 0);
-    }
-  </script>
-
-  <script src="App.js" defer></script>
+  <script src="App.js"></script>
 </body>
 </html>
