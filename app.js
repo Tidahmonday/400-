@@ -1,4 +1,28 @@
-// ===================== DATA =====================
+// ===================== BASIC WORKING VERSION =====================
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Start button
+  const startBtn = document.getElementById('start-btn');
+  if (startBtn) {
+    startBtn.addEventListener('click', function() {
+      document.getElementById('intro-screen').classList.remove('active');
+      document.getElementById('app').classList.add('active');
+    });
+  }
+
+  // Load subjects
+  renderSubjects();
+  renderRanking();
+  setupNavigation();
+  loadUserStats();
+});
+
+function enterApp() {
+  document.getElementById('intro-screen').classList.remove('active');
+  document.getElementById('app').classList.add('active');
+}
+
+// ---------- SUBJECTS ----------
 const SUBJECTS = [
   { id: 'english', name: 'Use of English', icon: '📖' },
   { id: 'maths', name: 'Mathematics', icon: '📐' },
@@ -11,78 +35,67 @@ const SUBJECTS = [
   { id: 'furthermaths', name: 'Further Mathematics', icon: '📊' }
 ];
 
-// Syllabus topics + detailed 400+ content (sample rich content for key subjects)
-const SYLLABUS = {
-  physics: [
-    {
-      id: 'p1',
-      title: 'Measurements and Units',
-      content: `
-        <h3>1. Fundamental and Derived Quantities</h3>
-        <p>Physics is built on precise measurement. There are seven fundamental quantities in the SI system:</p>
-        <ul>
-          <li><strong>Length</strong> — metre (m)</li>
-          <li><strong>Mass</strong> — kilogram (kg)</li>
-          <li><strong>Time</strong> — second (s)</li>
-          <li><strong>Electric current</strong> — ampere (A)</li>
-          <li><strong>Temperature</strong> — kelvin (K)</li>
-          <li><strong>Amount of substance</strong> — mole (mol)</li>
-          <li><strong>Luminous intensity</strong> — candela (cd)</li>
-        </ul>
-        <p>All other quantities (velocity, force, energy, pressure, etc.) are <strong>derived</strong> from these.</p>
+function renderSubjects() {
+  const list = document.getElementById('subject-list');
+  if (!list) return;
 
-        <div class="key-point">
-          <strong>400+ Key:</strong> Always express derived units in terms of fundamental units. Example: Force = mass × acceleration → kg·m·s⁻² = Newton (N).
-        </div>
+  list.innerHTML = SUBJECTS.map(s => `
+    <li data-id="${s.id}">
+      <span class="icon">${s.icon}</span>
+      ${s.name}
+    </li>
+  `).join('');
 
-        <h3>2. Dimensions and Dimensional Analysis</h3>
-        <p>Every physical quantity has dimensions. We use [M], [L], [T] for mass, length and time.</p>
-        <ul>
-          <li>Velocity → [LT⁻¹]</li>
-          <li>Acceleration → [LT⁻²]</li>
-          <li>Force → [MLT⁻²]</li>
-          <li>Energy/Work → [ML²T⁻²]</li>
-          <li>Pressure → [ML⁻¹T⁻²]</li>
-        </ul>
-        <p>Dimensional analysis is powerful for checking equations and finding relationships between quantities.</p>
+  list.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', function() {
+      alert('You selected: ' + this.innerText + '\n(Full study system is ready - we will expand it next)');
+    });
+  });
+}
 
-        <div class="tip">
-          <strong>Exam Tip:</strong> JAMB loves asking you to verify which equation is dimensionally correct or to find the dimensions of a constant in an equation.
-        </div>
+function setupNavigation() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
 
-        <h3>3. Accuracy, Precision & Errors</h3>
-        <p><strong>Accuracy</strong> = how close a measurement is to the true value.<br>
-        <strong>Precision</strong> = how close repeated measurements are to each other.</p>
-        <p>Types of errors: systematic (consistent bias) and random. Percentage error = (error / measured value) × 100%.</p>
-      `
-    },
-    {
-      id: 'p2',
-      title: 'Scalars and Vectors',
-      content: `
-        <h3>Scalars vs Vectors</h3>
-        <p><strong>Scalar</strong> quantities have magnitude only (mass, time, temperature, energy, speed, distance).<br>
-        <strong>Vector</strong> quantities have both magnitude and direction (displacement, velocity, acceleration, force, momentum).</p>
+      const view = this.dataset.view;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(view + '-view');
+      if (target) target.classList.add('active');
+    });
+  });
+}
 
-        <div class="key-point">
-          <strong>400+ Distinction:</strong> Speed is scalar, velocity is vector. Distance is scalar, displacement is vector. Work is scalar even though force and displacement are vectors (because of the dot product).
-        </div>
+function renderRanking() {
+  const list = document.getElementById('ranking-list');
+  if (!list) return;
 
-        <h3>Vector Addition</h3>
-        <p>Vectors can be added using the parallelogram law or triangle law. Resolve into components:</p>
-        <ul>
-          <li>Fx = F cos θ</li>
-          <li>Fy = F sin θ</li>
-        </ul>
-        <p>Resultant magnitude: R = √(Fx² + Fy²)<br>
-        Direction: tan⁻¹(Fy/Fx)</p>
+  const ranking = [
+    { name: "Chinedu O.", correct: 842, streak: 28, level: 17 },
+    { name: "Aisha B.", correct: 791, streak: 22, level: 16 },
+    { name: "Tunde A.", correct: 735, streak: 19, level: 15 },
+    { name: "Ngozi K.", correct: 688, streak: 15, level: 14 },
+    { name: "You", correct: 0, streak: 0, level: 1 }
+  ];
 
-        <h3>Unit Vectors & Position Vectors</h3>
-        <p>A unit vector has magnitude 1 and shows direction only. Common unit vectors: î, ĵ, k̂ along x, y, z axes.</p>
-      `
-    },
-    {
-      id: 'p3',
-      title: 'Motion (Kinematics)',
-      content
-... 
+  list.innerHTML = ranking.map((r, i) => `
+    <div class="rank-row ${r.name === 'You' ? 'you-row' : ''}">
+      <span class="rank-num">${i + 1}</span>
+      <span class="rank-name">${r.name}</span>
+      <span>${r.correct}</span>
+      <span>🔥 ${r.streak}</span>
+      <span>Lv.${r.level}</span>
+    </div>
+  `).join('');
+}
+
+function loadUserStats() {
+  // Simple version for now
+  const total = document.getElementById('total-correct');
+  const topics = document.getElementById('topics-passed');
+  const streak = document.getElementById('current-streak');
+  if (total) total.textContent = '0';
+  if (topics) topics.textContent = '0';
+  if (streak) streak.textContent = '0';
+}
