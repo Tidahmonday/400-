@@ -1,454 +1,693 @@
 
 "use strict";
 
+/* =========================================
+   J400+ APPLICATION ENGINE
+   Guest Mode - Version 2.0
+========================================= */
+
+// SUBJECTS
 const SUBJECTS = [
-  {id:"english",name:"Use of English",icon:"📖"},
-  {id:"maths",name:"Mathematics",icon:"📐"},
-  {id:"physics",name:"Physics",icon:"⚡"},
-  {id:"chemistry",name:"Chemistry",icon:"🧪"},
-  {id:"biology",name:"Biology",icon:"🧬"},
-  {id:"agric",name:"Agricultural Science",icon:"🌱"},
-  {id:"geography",name:"Geography",icon:"🌍"},
-  {id:"computer",name:"Computer Studies",icon:"💻"},
-  {id:"furthermaths",name:"Further Mathematics",icon:"📊"}
+  { id: "english", name: "Use of English", icon: "📖" },
+  { id: "mathematics", name: "Mathematics", icon: "📐" },
+  { id: "physics", name: "Physics", icon: "⚡" },
+  { id: "chemistry", name: "Chemistry", icon: "🧪" },
+  { id: "biology", name: "Biology", icon: "🧬" },
+  { id: "agric", name: "Agricultural Science", icon: "🌱" },
+  { id: "geography", name: "Geography", icon: "🌍" },
+  { id: "computer", name: "Computer Studies", icon: "💻" },
+  { id: "furthermaths", name: "Further Mathematics", icon: "📊" }
 ];
 
+// STARTER SYLLABUS
+// These are initial sample topics, not the complete JAMB syllabus.
 const SYLLABUS = {
-  physics:[
+  english: [
     {
-      id:"p1",
-      title:"Measurements and Units",
-      content:`<h3>1. Fundamental and Derived Quantities</h3>
-      <p>There are seven SI base quantities: length (metre), mass (kilogram), time (second), electric current (ampere), temperature (kelvin), amount of substance (mole), and luminous intensity (candela).</p>
-      <p>Derived quantities are formed from base quantities. For example, force = mass × acceleration, so its SI unit is kg m s⁻² (newton).</p>
-      <div class="key-point"><strong>400+ Key:</strong> Learn the SI units and dimensions of common physical quantities.</div>
-      <h3>2. Dimensions</h3>
-      <ul>
-      <li>Velocity: [LT⁻¹]</li>
-      <li>Acceleration: [LT⁻²]</li>
-      <li>Force: [MLT⁻²]</li>
-      <li>Work/energy: [ML²T⁻²]</li>
-      <li>Pressure: [ML⁻¹T⁻²]</li>
-      </ul>
-      <h3>3. Accuracy and Precision</h3>
-      <p>Accuracy describes closeness to the true value. Precision describes how close repeated measurements are to one another. Errors may be systematic or random.</p>`
+      id: "en1",
+      title: "Comprehension",
+      content: `
+        <h3>Understanding Comprehension</h3>
+        <p>Comprehension is the ability to read a passage, understand its meaning and answer questions based on the information provided.</p>
+        <h3>Important Skills</h3>
+        <ul>
+          <li>Identify the main idea of a passage.</li>
+          <li>Understand the meaning of words in context.</li>
+          <li>Identify the writer's purpose.</li>
+          <li>Recognise facts and opinions.</li>
+        </ul>
+        <div class="key-point"><strong>400+ Key:</strong> Always read the passage carefully before selecting an answer. Avoid choosing answers based only on your personal knowledge.</div>
+      `
     },
     {
-      id:"p2",
-      title:"Scalars and Vectors",
-      content:`<h3>Scalars and vectors</h3>
-      <p>A scalar has magnitude only, such as mass, time, speed and energy. A vector has magnitude and direction, such as displacement, velocity, acceleration and force.</p>
-      <div class="key-point"><strong>Exam distinction:</strong> Speed is scalar while velocity is vector. Distance is scalar while displacement is vector.</div>
-      <h3>Vector components</h3>
-      <p>For a vector F at angle θ to the horizontal: Fx = F cos θ and Fy = F sin θ. The resultant magnitude is R = √(Fx² + Fy²).</p>`
-    },
-    {
-      id:"p3",
-      title:"Motion (Kinematics)",
-      content:`<h3>Describing motion</h3>
-      <p>Distance is the total path travelled; displacement is the straight-line change in position with direction. Speed is distance divided by time, while velocity is displacement divided by time.</p>
-      <h3>Equations of uniformly accelerated motion</h3>
-      <ul>
-      <li>v = u + at</li>
-      <li>s = ut + ½at²</li>
-      <li>v² = u² + 2as</li>
-      </ul>
-      <p>Here u is initial velocity, v is final velocity, a is acceleration, t is time and s is displacement.</p>`
+      id: "en2",
+      title: "Parts of Speech",
+      content: `
+        <h3>Parts of Speech</h3>
+        <p>Parts of speech describe the different functions words perform in sentences.</p>
+        <ul>
+          <li><strong>Noun:</strong> Names a person, place, animal or thing.</li>
+          <li><strong>Pronoun:</strong> Replaces a noun.</li>
+          <li><strong>Verb:</strong> Shows an action or state.</li>
+          <li><strong>Adjective:</strong> Describes a noun.</li>
+          <li><strong>Adverb:</strong> Modifies a verb, adjective or another adverb.</li>
+          <li><strong>Preposition:</strong> Shows relationships between words.</li>
+          <li><strong>Conjunction:</strong> Joins words or clauses.</li>
+          <li><strong>Interjection:</strong> Expresses sudden emotion.</li>
+        </ul>
+      `
     }
   ],
 
-  maths:[
+  mathematics: [
     {
-      id:"m1",
-      title:"Number Bases",
-      content:`<h3>Number bases</h3>
-      <p>A number base tells us how many digits are used. Decimal is base 10; binary is base 2 and uses only 0 and 1.</p>
-      <p>In base 10, 352 = 3×10² + 5×10¹ + 2×10⁰. In base 2, 1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11₁₀.</p>`
+      id: "m1",
+      title: "Number Bases",
+      content: `
+        <h3>Introduction to Number Bases</h3>
+        <p>A number base describes the number of different digits used in a number system.</p>
+        <ul>
+          <li>Binary uses base 2 (0 and 1).</li>
+          <li>Octal uses base 8 (0 to 7).</li>
+          <li>Decimal uses base 10 (0 to 9).</li>
+          <li>Hexadecimal uses base 16.</li>
+        </ul>
+        <h3>Example</h3>
+        <p>Convert 101 in base 2 to base 10:</p>
+        <p>1 × 2² + 0 × 2¹ + 1 × 2⁰</p>
+        <p>= 4 + 0 + 1</p>
+        <p><strong>Answer = 5</strong></p>
+        <div class="tip">Remember to multiply each digit by its corresponding power of the base.</div>
+      `
     },
     {
-      id:"m2",
-      title:"Fractions, Decimals and Percentages",
-      content:`<h3>Conversions</h3>
-      <p>A percentage means out of 100. To convert a fraction to a percentage, multiply by 100%. To convert a percentage to a decimal, divide by 100.</p>
-      <div class="key-point">Example: ¼ = 0.25 = 25%.</div>`
-    },
-    {
-      id:"m3",
-      title:"Algebra",
-      content:`<h3>Basic algebra</h3>
-      <p>Collect like terms and use inverse operations to solve equations.</p>
-      <p>Example: 3x + 5 = 20. Subtract 5 from both sides: 3x = 15. Divide by 3: x = 5.</p>`
+      id: "m2",
+      title: "Indices and Logarithms",
+      content: `
+        <h3>Indices</h3>
+        <p>An index tells us how many times a number is multiplied by itself.</p>
+        <p>For example: 2³ = 2 × 2 × 2 = 8.</p>
+        <h3>Laws of Indices</h3>
+        <ul>
+          <li>aᵐ × aⁿ = aᵐ⁺ⁿ</li>
+          <li>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</li>
+          <li>(aᵐ)ⁿ = aᵐⁿ</li>
+          <li>a⁰ = 1, when a is not zero.</li>
+        </ul>
+        <h3>Logarithms</h3>
+        <p>A logarithm is the power to which a base must be raised to obtain a number.</p>
+        <p>log₂ 8 = 3 because 2³ = 8.</p>
+      `
     }
   ],
 
-  chemistry:[
+  physics: [
     {
-      id:"c1",
-      title:"Atomic Structure",
-      content:`<h3>Structure of the atom</h3>
-      <p>An atom contains protons and neutrons in the nucleus, with electrons occupying regions around the nucleus. A proton has charge +1, an electron −1 and a neutron 0.</p>
-      <p>Atomic number is the number of protons. Mass number is the total number of protons and neutrons.</p>`
+      id: "p1",
+      title: "Measurements and Units",
+      content: `
+        <h3>Fundamental Quantities</h3>
+        <p>Physics uses seven fundamental quantities in the International System of Units.</p>
+        <ul>
+          <li>Length — metre (m)</li>
+          <li>Mass — kilogram (kg)</li>
+          <li>Time — second (s)</li>
+          <li>Electric current — ampere (A)</li>
+          <li>Temperature — kelvin (K)</li>
+          <li>Amount of substance — mole (mol)</li>
+          <li>Luminous intensity — candela (cd)</li>
+        </ul>
+        <h3>Derived Quantities</h3>
+        <p>Derived quantities are obtained from fundamental quantities.</p>
+        <ul>
+          <li>Velocity = displacement ÷ time</li>
+          <li>Acceleration = change in velocity ÷ time</li>
+          <li>Force = mass × acceleration</li>
+          <li>Density = mass ÷ volume</li>
+        </ul>
+        <div class="key-point"><strong>400+ Key:</strong> Know the SI units and dimensions of common physical quantities.</div>
+      `
     },
     {
-      id:"c2",
-      title:"Chemical Bonding",
-      content:`<h3>Types of bonding</h3>
-      <p>Ionic bonding involves transfer of electrons, usually between a metal and a non-metal. Covalent bonding involves sharing of electron pairs between atoms.</p>`
+      id: "p2",
+      title: "Scalars and Vectors",
+      content: `
+        <h3>Scalar Quantities</h3>
+        <p>Scalars have magnitude only.</p>
+        <p>Examples: mass, distance, speed, time and temperature.</p>
+        <h3>Vector Quantities</h3>
+        <p>Vectors have both magnitude and direction.</p>
+        <p>Examples: force, velocity, displacement and acceleration.</p>
+        <h3>Vector Components</h3>
+        <p>Horizontal component: Fx = F cos θ</p>
+        <p>Vertical component: Fy = F sin θ</p>
+        <div class="tip">Do not confuse speed with velocity or distance with displacement.</div>
+      `
     },
     {
-      id:"c3",
-      title:"Acids, Bases and Salts",
-      content:`<h3>Acids and bases</h3>
-      <p>Acids produce hydrogen ions in aqueous solution. Alkalis are soluble bases that produce hydroxide ions. Neutralisation is the reaction between an acid and a base to form salt and water.</p>`
+      id: "p3",
+      title: "Motion and Kinematics",
+      content: `
+        <h3>Motion</h3>
+        <p>Motion is the change in position of an object with time.</p>
+        <h3>Important Terms</h3>
+        <ul>
+          <li>Distance: total path covered.</li>
+          <li>Displacement: change in position in a particular direction.</li>
+          <li>Speed: distance divided by time.</li>
+          <li>Velocity: displacement divided by time.</li>
+          <li>Acceleration: rate of change of velocity.</li>
+        </ul>
+        <h3>Equations of Uniform Acceleration</h3>
+        <p>v = u + at</p>
+        <p>s = ut + ½at²</p>
+        <p>v² = u² + 2as</p>
+      `
     }
   ],
 
-  biology:[
+  chemistry: [
     {
-      id:"b1",
-      title:"The Cell",
-      content:`<h3>Cell structure</h3>
-      <p>The cell is the basic structural and functional unit of life. The cell membrane controls movement of substances. The nucleus contains genetic material. The cytoplasm is where many cell activities occur.</p>
-      <p>Plant cells usually have a cellulose cell wall, chloroplasts and a large permanent vacuole.</p>`
+      id: "c1",
+      title: "Atomic Structure",
+      content: `
+        <h3>What is an Atom?</h3>
+        <p>An atom is the smallest unit of an element that retains its chemical properties.</p>
+        <h3>Subatomic Particles</h3>
+        <ul>
+          <li>Proton: positive charge.</li>
+          <li>Neutron: no electrical charge.</li>
+          <li>Electron: negative charge.</li>
+        </ul>
+        <h3>Important Definitions</h3>
+        <p>Atomic number = number of protons.</p>
+        <p>Mass number = number of protons + number of neutrons.</p>
+        <div class="key-point">In a neutral atom, the number of protons equals the number of electrons.</div>
+      `
     },
     {
-      id:"b2",
-      title:"Nutrition",
-      content:`<h3>Nutrition in living organisms</h3>
-      <p>Nutrition is the process by which organisms obtain and use food. Green plants make food by photosynthesis using light energy, carbon dioxide and water.</p>`
+      id: "c2",
+      title: "Periodic Table",
+      content: `
+        <h3>The Periodic Table</h3>
+        <p>The periodic table arranges chemical elements according to their atomic numbers and recurring properties.</p>
+        <ul>
+          <li>Horizontal rows are called periods.</li>
+          <li>Vertical columns are called groups.</li>
+          <li>Metals are generally found on the left and centre.</li>
+          <li>Non-metals are generally found on the right.</li>
+        </ul>
+        <h3>Periodic Trends</h3>
+        <p>Atomic radius, ionisation energy and electronegativity show periodic trends across periods and down groups.</p>
+      `
+    }
+  ],
+
+  biology: [
+    {
+      id: "b1",
+      title: "Characteristics of Living Things",
+      content: `
+        <h3>Living Organisms</h3>
+        <p>Living things possess characteristics that distinguish them from non-living things.</p>
+        <h3>Seven Characteristics</h3>
+        <ul>
+          <li>Movement</li>
+          <li>Respiration</li>
+          <li>Sensitivity</li>
+          <li>Growth</li>
+          <li>Reproduction</li>
+          <li>Excretion</li>
+          <li>Nutrition</li>
+        </ul>
+        <div class="key-point">Remember MRS GREN as a way of recalling these seven characteristics.</div>
+      `
     },
     {
-      id:"b3",
-      title:"Ecology",
-      content:`<h3>Ecology</h3>
-      <p>Ecology is the study of relationships between organisms and their environment. A food chain shows the transfer of energy from one organism to another.</p>`
+      id: "b2",
+      title: "Cell Structure and Organisation",
+      content: `
+        <h3>The Cell</h3>
+        <p>The cell is the basic structural and functional unit of life.</p>
+        <h3>Cell Organelles</h3>
+        <ul>
+          <li>Nucleus: controls cell activities.</li>
+          <li>Cell membrane: controls movement of substances.</li>
+          <li>Cytoplasm: site of many chemical reactions.</li>
+          <li>Mitochondrion: site of aerobic respiration.</li>
+          <li>Ribosome: site of protein synthesis.</li>
+          <li>Chloroplast: site of photosynthesis in plants.</li>
+        </ul>
+        <p>Plant cells also have a cellulose cell wall and a large permanent vacuole.</p>
+      `
     }
   ],
 
-  english:[
+  agric: [
     {
-      id:"e1",
-      title:"Parts of Speech",
-      content:`<h3>Parts of speech</h3>
-      <p>Nouns name people, places or things. Verbs express actions or states. Adjectives describe nouns; adverbs modify verbs, adjectives or other adverbs. Pronouns replace nouns, while prepositions show relationships.</p>`
-    },
-    {
-      id:"e2",
-      title:"Comprehension",
-      content:`<h3>Reading comprehension</h3>
-      <p>Read the passage carefully, identify the main idea, and answer using information supported by the passage. Pay attention to context when interpreting unfamiliar words.</p>`
-    },
-    {
-      id:"e3",
-      title:"Vocabulary",
-      content:`<h3>Vocabulary</h3>
-      <p>Build vocabulary by learning meanings, synonyms, antonyms, idioms and how words function in sentences.</p>`
+      id: "a1",
+      title: "Agricultural Ecology",
+      content: `
+        <h3>Agricultural Ecology</h3>
+        <p>Agricultural ecology studies the relationship between organisms and their agricultural environment.</p>
+        <h3>Components of the Environment</h3>
+        <ul>
+          <li>Biotic factors: living components.</li>
+          <li>Abiotic factors: non-living components.</li>
+        </ul>
+        <p>Examples of abiotic factors include sunlight, water, soil and temperature.</p>
+      `
     }
   ],
 
-  agric:[
+  geography: [
     {
-      id:"a1",
-      title:"Agricultural Ecology",
-      content:`<h3>Agricultural ecology</h3>
-      <p>Agricultural ecology studies relationships between crops, livestock, soil, climate and other environmental factors. Soil, water and sunlight are important for production.</p>`
+      id: "g1",
+      title: "The Earth and Its Structure",
+      content: `
+        <h3>Structure of the Earth</h3>
+        <p>The Earth consists of three major internal layers.</p>
+        <ul>
+          <li>Crust: the outermost solid layer.</li>
+          <li>Mantle: the thick layer beneath the crust.</li>
+          <li>Core: the central part of the Earth.</li>
+        </ul>
+        <p>The core is divided into the outer core and inner core.</p>
+      `
     }
   ],
 
-  geography:[
+  computer: [
     {
-      id:"g1",
-      title:"The Earth and Solar System",
-      content:`<h3>The Earth</h3>
-      <p>Earth is one of the planets orbiting the Sun. Rotation causes day and night, while revolution around the Sun, together with the tilt of Earth's axis, is related to the seasons.</p>`
+      id: "cs1",
+      title: "Introduction to Computers",
+      content: `
+        <h3>What is a Computer?</h3>
+        <p>A computer is an electronic device that accepts data, processes it, stores it and produces information.</p>
+        <h3>Basic Computer Operations</h3>
+        <ul>
+          <li>Input</li>
+          <li>Processing</li>
+          <li>Output</li>
+          <li>Storage</li>
+        </ul>
+        <h3>Computer Components</h3>
+        <p>Hardware refers to physical computer components. Software refers to programs and instructions.</p>
+      `
     }
   ],
 
-  computer:[
+  furthermaths: [
     {
-      id:"cs1",
-      title:"Computer Fundamentals",
-      content:`<h3>Computer fundamentals</h3>
-      <p>A computer accepts data as input, processes it, stores it and produces information as output. Hardware refers to physical components; software refers to programs and instructions.</p>`
-    }
-  ],
-
-  furthermaths:[
-    {
-      id:"fm1",
-      title:"Functions",
-      content:`<h3>Functions</h3>
-      <p>A function maps each allowed input to exactly one output. The domain is the set of allowed inputs and the range is the set of resulting outputs.</p>`
+      id: "fm1",
+      title: "Matrices",
+      content: `
+        <h3>Introduction to Matrices</h3>
+        <p>A matrix is a rectangular arrangement of numbers in rows and columns.</p>
+        <h3>Order of a Matrix</h3>
+        <p>The order is written as rows × columns.</p>
+        <p>A matrix with 2 rows and 3 columns has order 2 × 3.</p>
+        <h3>Matrix Operations</h3>
+        <ul>
+          <li>Matrix addition</li>
+          <li>Matrix subtraction</li>
+          <li>Scalar multiplication</li>
+          <li>Matrix multiplication</li>
+        </ul>
+      `
     }
   ]
 };
 
-const QUESTIONS = [
-  {
-    q:"What is the SI unit of force?",
-    o:["Joule","Newton","Watt","Pascal"],
-    a:1,
-    e:"Force is measured in newtons (N)."
-  },
-  {
-    q:"Which of these is a vector quantity?",
-    o:["Mass","Time","Velocity","Temperature"],
-    a:2,
-    e:"Velocity has magnitude and direction."
-  },
-  {
-    q:"What is 25% expressed as a decimal?",
-    o:["2.5","0.25","0.025","25"],
-    a:1,
-    e:"25 ÷ 100 = 0.25."
-  },
-  {
-    q:"Which organelle contains most of a cell's genetic material?",
-    o:["Nucleus","Ribosome","Cell wall","Vacuole"],
-    a:0,
-    e:"The nucleus contains the cell's chromosomes."
-  },
-  {
-    q:"A solution with pH less than 7 is generally:",
-    o:["Alkaline","Neutral","Acidic","Salty"],
-    a:2,
-    e:"Acidic solutions have pH below 7."
-  }
-];
+// SAMPLE QUESTION BANK
+// Add verified JAMB-style questions here as the syllabus expands.
+const QUESTION_BANK = {
+  p1: [
+    {
+      q: "What is the SI unit of mass?",
+      o: ["Metre", "Kilogram", "Second", "Ampere"],
+      a: 1,
+      e: "The SI unit of mass is the kilogram."
+    },
+    {
+      q: "Which quantity is measured in seconds?",
+      o: ["Length", "Mass", "Time", "Force"],
+      a: 2,
+      e: "The second is the SI unit of time."
+    },
+    {
+      q: "What is the SI unit of electric current?",
+      o: ["Volt", "Ohm", "Ampere", "Watt"],
+      a: 2,
+      e: "Electric current is measured in amperes."
+    },
+    {
+      q: "How many fundamental SI quantities are there?",
+      o: ["Five", "Six", "Seven", "Eight"],
+      a: 2,
+      e: "There are seven fundamental SI quantities."
+    },
+    {
+      q: "Which is a derived quantity?",
+      o: ["Mass", "Time", "Length", "Velocity"],
+      a: 3,
+      e: "Velocity is derived from displacement divided by time."
+    }
+  ],
 
-const state = {
-  subject:null,
-  topic:null,
-  correct:0,
-  mastered:[],
-  quiz:[],
-  quizIndex:0,
-  quizScore:0,
-  answered:false
+  p2: [
+    {
+      q: "Which of these is a scalar?",
+      o: ["Force", "Velocity", "Mass", "Displacement"],
+      a: 2,
+      e: "Mass has magnitude but no direction."
+    },
+    {
+      q: "Which quantity has magnitude and direction?",
+      o: ["Time", "Temperature", "Speed", "Velocity"],
+      a: 3,
+      e: "Velocity is a vector quantity."
+    },
+    {
+      q: "Distance is a ______ quantity.",
+      o: ["Vector", "Scalar", "Derived vector", "Directional"],
+      a: 1,
+      e: "Distance has magnitude only."
+    },
+    {
+      q: "Which is a vector quantity?",
+      o: ["Energy", "Work", "Force", "Speed"],
+      a: 2,
+      e: "Force has magnitude and direction."
+    },
+    {
+      q: "What does a vector have?",
+      o: ["Magnitude only", "Direction only", "Magnitude and direction", "Neither"],
+      a: 2,
+      e: "A vector has both magnitude and direction."
+    }
+  ],
+
+  m1: [
+    {
+      q: "What is the base of the binary number system?",
+      o: ["2", "8", "10", "16"],
+      a: 0,
+      e: "Binary uses only two digits: 0 and 1."
+    },
+    {
+      q: "Convert 101 in base 2 to decimal.",
+      o: ["3", "4", "5", "6"],
+      a: 2,
+      e: "1×4 + 0×2 + 1×1 = 5."
+    },
+    {
+      q: "Which digits are used in decimal?",
+      o: ["0 to 1", "0 to 7", "0 to 9", "1 to 16"],
+      a: 2,
+      e: "Decimal uses ten digits, from 0 to 9."
+    },
+    {
+      q: "What is the base of octal?",
+      o: ["2", "8", "10", "16"],
+      a: 1,
+      e: "Octal is base 8."
+    },
+    {
+      q: "What is 2³?",
+      o: ["6", "8", "9", "12"],
+      a: 1,
+      e: "2 × 2 × 2 = 8."
+    }
+  ],
+
+  c1: [
+    {
+      q: "Which subatomic particle has a positive charge?",
+      o: ["Electron", "Neutron", "Proton", "Atom"],
+      a: 2,
+      e: "A proton carries a positive charge."
+    },
+    {
+      q: "Which particle has no electrical charge?",
+      o: ["Proton", "Neutron", "Electron", "Ion"],
+      a: 1,
+      e: "A neutron has no electrical charge."
+    },
+    {
+      q: "What determines the atomic number?",
+      o: ["Neutrons", "Electrons and neutrons", "Protons", "Mass"],
+      a: 2,
+      e: "Atomic number equals the number of protons."
+    },
+    {
+      q: "Which particle has a negative charge?",
+      o: ["Proton", "Neutron", "Electron", "Nucleus"],
+      a: 2,
+      e: "An electron has a negative charge."
+    },
+    {
+      q: "Mass number is the sum of:",
+      o: ["Protons and neutrons", "Electrons and protons", "Electrons and neutrons", "Only electrons"],
+      a: 0,
+      e: "Mass number equals protons plus neutrons."
+    }
+  ],
+
+  b1: [
+    {
+      q: "What is the process by which organisms obtain food?",
+      o: ["Excretion", "Nutrition", "Respiration", "Movement"],
+      a: 1,
+      e: "Nutrition is the process of obtaining and using food."
+    },
+    {
+      q: "Which characteristic involves producing offspring?",
+      o: ["Growth", "Sensitivity", "Reproduction", "Movement"],
+      a: 2,
+      e: "Reproduction produces new individuals."
+    },
+    {
+      q: "What is the removal of metabolic waste called?",
+      o: ["Nutrition", "Excretion", "Growth", "Movement"],
+      a: 1,
+      e: "Excretion removes metabolic waste."
+    },
+    {
+      q: "Which characteristic means responding to stimuli?",
+      o: ["Sensitivity", "Respiration", "Nutrition", "Growth"],
+      a: 0,
+      e: "Sensitivity is the ability to respond to changes."
+    },
+    {
+      q: "Which process releases energy from food?",
+      o: ["Excretion", "Respiration", "Reproduction", "Movement"],
+      a: 1,
+      e: "Respiration releases energy from food."
+    }
+  ]
 };
 
-const $ = id => document.getElementById(id);
+// STATE
+const STORAGE_KEY = "j400_guest_v2";
 
-function showView(name) {
-  document.querySelectorAll(".view").forEach(view => {
-    view.classList.remove("active");
-  });
+let saved = {};
 
-  const target = $(name + "-view");
-  if (target) target.classList.add("active");
-
-  document.querySelectorAll(".nav-btn").forEach(button => {
-    button.classList.toggle("active",button.dataset.view===name);
-  });
+try {
+  saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch (error) {
+  saved = {};
 }
 
+const state = {
+  subject: null,
+  topic: null,
+  questions: [],
+  questionIndex: 0,
+  score: 0,
+  selected: false,
+  cbtQuestions: [],
+  cbtIndex: 0,
+  cbtScore: 0,
+  cbtSelected: false,
+  cbtSubject: null,
+  cbtStart: 0,
+  completed: saved.completed || [],
+  points: saved.points || 0,
+  streak: saved.streak || 0,
+  lastStudyDate: saved.lastStudyDate || ""
+};
+
+// HELPERS
+function $(id) {
+  return document.getElementById(id);
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    completed: state.completed,
+    points: state.points,
+    streak: state.streak,
+    lastStudyDate: state.lastStudyDate
+  }));
+
+  updateDashboard();
+}
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function recordStudyDay() {
+  const current = today();
+
+  if (state.lastStudyDate === current) return;
+
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  if (state.lastStudyDate === yesterday.toISOString().slice(0, 10)) {
+    state.streak++;
+  } else {
+    state.streak = 1;
+  }
+
+  state.lastStudyDate = current;
+  saveProgress();
+}
+
+function level() {
+  return Math.floor(state.points / 100) + 1;
+}
+
+function getTopics(subjectId) {
+  return SYLLABUS[subjectId] || [];
+}
+
+function getTopic(topicId) {
+  for (const subject of SUBJECTS) {
+    const found = getTopics(subject.id).find(t => t.id === topicId);
+    if (found) return found;
+  }
+  return null;
+}
+
+function isCompleted(id) {
+  return state.completed.includes(id);
+}
+
+// SCREEN NAVIGATION
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+}
+
+function showView(id) {
+  document.querySelectorAll(".view").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+
+  $("sidebar").classList.remove("open");
+}
+
+function hideStudySections() {
+  $("topic-list-container").classList.remove("hidden");
+  $("lesson-container").classList.add("hidden");
+  $("topic-test-container").classList.add("hidden");
+}
+
+// START BUTTON
+$("start-btn").addEventListener("click", () => {
+  showScreen("app");
+  showView("dashboard-view");
+  renderSubjects();
+  updateDashboard();
+  renderRanking();
+});
+
+// SUBJECT NAVIGATION
 function renderSubjects() {
-  $("subject-list").innerHTML = SUBJECTS.map(subject => `
-    <li>
-      <button class="subject-btn" type="button"
-        data-subject="${subject.id}">
-        <span>${subject.icon}</span>${subject.name}
-      </button>
-    </li>
-  `).join("");
+  $("subject-list").innerHTML = "";
+
+  SUBJECTS.forEach(subject => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.innerHTML = `${subject.icon} ${subject.name}`;
+
+    button.addEventListener("click", () => {
+      openSubject(subject.id);
+    });
+
+    const wrapper = document.createElement("li");
+    wrapper.appendChild(button);
+
+    $("subject-list").appendChild(wrapper);
+  });
 }
 
 function openSubject(id) {
-  const subject = SUBJECTS.find(item => item.id===id);
-  if (!subject) return;
-
   state.subject = id;
-  state.topic = null;
 
-  document.querySelectorAll(".subject-btn").forEach(button => {
-    button.classList.toggle("active",button.dataset.subject===id);
+  const subject = SUBJECTS.find(s => s.id === id);
+
+  $("subject-title").textContent = subject.name;
+  $("subject-description").textContent =
+    "Study the topics carefully and prepare for your JAMB examination.";
+
+  hideStudySections();
+
+  showView("study-view");
+  renderTopics();
+
+  document.querySelectorAll(".subject-list button").forEach((button, index) => {
+    button.classList.toggle("active", SUBJECTS[index].id === id);
   });
 
-  $("subject-title").textContent = subject.icon + " " + subject.name;
-  $("subject-desc").textContent = "Choose a topic to study. Complete topics to track your progress.";
-
-  $("topic-list-container").classList.remove("hidden");
-  $("lesson-container").classList.add("hidden");
-
-  const topics = SYLLABUS[id] || [];
-
-  $("topics-grid").innerHTML = topics.length
-    ? topics.map(topic => `
-      <button class="topic-card" type="button"
-        data-topic="${topic.id}">
-        <h3>${topic.title}</h3>
-        <p>Open lesson →</p>
-      </button>
-    `).join("")
-    : `<div class="topic-card">
-        <h3>Topics coming soon</h3>
-        <p>More lessons will be added.</p>
-      </div>`;
-
-  showView("study");
+  document.querySelectorAll(".side-link").forEach(button => {
+    button.classList.remove("active");
+  });
 }
 
-function openLesson(topicId) {
-  const topic = (SYLLABUS[state.subject] || [])
-    .find(item => item.id===topicId);
+// TOPIC LIST
+function renderTopics() {
+  const topics = getTopics(state.subject);
 
-  if (!topic) return;
+  $("topics-grid").innerHTML = "";
 
-  state.topic = topic;
-
-  $("topic-list-container").classList.add("hidden");
-  $("lesson-container").classList.remove("hidden");
-
-  $("lesson-title").textContent = topic.title;
-  $("lesson-content").innerHTML = topic.content;
-
-  $("lesson-done").textContent =
-    state.mastered.includes(topic.id)
-    ? "Topic mastered ✓"
-    : "Mark topic as mastered";
-}
-
-function updateProgress() {
-  $("user-score").textContent = state.correct + " pts";
-  $("total-correct").textContent = state.correct;
-  $("topics-passed").textContent = state.mastered.length;
-
-  $("current-streak").textContent = "0";
-  $("user-streak").textContent = "🔥 0";
-
-  let level = "Level 1";
-
-  if (state.correct >= 20) level = "Level 3";
-  else if (state.correct >= 5) level = "Level 2";
-
-  $("ranking-list").innerHTML = `
-    <div class="ranking-row">
-      <span>1</span>
-      <strong>You</strong>
-      <span>${state.correct}</span>
-      <span>0</span>
-      <span>${level}</span>
-    </div>
-  `;
-}
-
-function startQuiz() {
-  state.quiz = [...QUESTIONS].sort(() => Math.random() - .5);
-  state.quizIndex = 0;
-  state.quizScore = 0;
-  state.answered = false;
-
-  $("cbt-start").classList.add("hidden");
-  $("cbt-feedback").textContent = "";
-
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const question = state.quiz[state.quizIndex];
-
-  if (!question) {
-    $("cbt-question").textContent =
-      `Test complete! You scored ${state.quizScore} out of ${state.quiz.length}.`;
-
-    $("cbt-options").innerHTML = "";
-    $("cbt-counter").textContent = "Completed";
-    $("cbt-next").disabled = true;
-    $("cbt-start").classList.remove("hidden");
-    $("cbt-start").textContent = "Try Again";
-
-    state.correct += state.quizScore;
-    updateProgress();
+  if (!topics.length) {
+    $("topics-grid").innerHTML =
+      "<p>Topics are being prepared for this subject.</p>";
     return;
   }
 
-  state.answered = false;
+  topics.forEach((topic, index) => {
+    const card = document.createElement("button");
 
-  $("cbt-counter").textContent =
-    `Question ${state.quizIndex+1} of ${state.quiz.length}`;
+    card.type = "button";
+    card.className = "topic-card";
 
-  $("cbt-score").textContent = `Score: ${state.quizScore}`;
-  $("cbt-question").textContent = question.q;
-  $("cbt-feedback").textContent = "";
-  $("cbt-next").disabled = true;
+    if (isCompleted(topic.id)) {
+      card.classList.add("completed");
+    }
 
-  $("cbt-options").innerHTML = question.o.map((option,index) => `
-    <button class="option-btn" type="button"
-      data-option="${index}">
-      ${String.fromCharCode(65+index)}. ${option}
-    </button>
-  `).join("");
+    card.innerHTML = `
+      <h3>${index + 1}. ${topic.title}</h3>
+      <p>${isCompleted(topic.id) ? "✓ Topic passed" : "Open lesson →"}</p>
+    `;
+
+    card.addEventListener("click", () => {
+      openLesson(topic.id);
+    });
+
+    $("topics-grid").appendChild(card);
+  });
 }
 
-function answerQuestion(index) {
-  if (state.answered) return;
-
-  state.answered = true;
-
-  const question = state.quiz[state.quizIndex];
-
-  document.querySelectorAll(".option-btn").forEach((button,i) => {
-    button.disabled = true;
-
-    if (i===question.a) {
-      button.classList.add("correct");
-    } else if (i===index) {
-      button.classList.add("wrong");
-    }
-  });
-
-  if (index===question.a) {
-    state.quizScore++;
-    $("cbt-feedback").textContent = "Correct! " + question.e;
-  } else {
-    $("cbt-feedback").textContent = "Not quite. " + question.e;
-  }
-
-  $("cbt-score").textContent = `Score: ${state.quizScore}`;
-  $("cbt-next").disabled = false;
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderSubjects();
-  updateProgress();
-
-  $("subject-list").addEventListener("click",event => {
-    const button = event.target.closest("[data-subject]");
-    if (button) openSubject(button.dataset.subject);
-  });
-
-  $("topics-grid").addEventListener("click",event => {
-    const button = event.target.closest("[data-topic]");
-    if (button) openLesson(button.dataset.topic);
-  });
-
-  $("back-to-topics").addEventListener("click",() => {
-    if (state.subject) openSubject(state.subject);
-  });
-
-  $("lesson-done").addEventListener("click",() => {
-    if (state.topic && !state.mastered.includes(state.topic.id)) {
-      state.mastered.push(state.topic.id);
-      updateProgress();
-      $("lesson-done").textContent = "Topic mastered ✓";
-    }
-  });
-
-  document.querySelector(".top-nav").addEventListener("click",event => {
-    const button = event.target.closest("[data-view]");
-    if (button) showView(button.dataset.view);
-  });
-
-  $("cbt-start").addEventListener("click",startQuiz);
-
-  $("cbt-options").addEventListener("click",event => {
-    const button = event.target.closest("[data-option]");
-    if (button) answerQuestion(Number(button.dataset.option));
-  });
-
-  $("cbt-next").addEventListener("click",() => {
-    if (!state.answered) return;
-    state.quizIndex++;
-    renderQuestion();
-  });
-});
+// LESSON
+function openLesson
