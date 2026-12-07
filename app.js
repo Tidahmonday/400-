@@ -1,87 +1,328 @@
 
 "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   const $ = id => document.getElementById(id);
 
-  const subjects = [
-    "Use of English",
-    "Mathematics",
-    "Physics",
-    "Chemistry",
-    "Biology",
-    "Agricultural Science",
-    "Geography",
-    "Computer Studies"
-  ];
-
-  // Prevent a missing HTML element from silently breaking the app.
-  const startButton = $("start-btn");
   const intro = $("intro-screen");
   const app = $("app");
+  const startButton = $("start-btn");
 
-  if (!startButton || !intro || !app) {
-    console.error("J400+: Required start-screen elements are missing.");
+  if (!intro || !app || !startButton) {
+    console.error("J400+: Intro screen, app or start button missing.");
     return;
   }
 
-  // START LEARNING BUTTON
-  startButton.addEventListener("click", () => {
-    intro.classList.remove("active");
-    app.classList.add("active");
+  // SCREEN NAVIGATION
+  function showScreen(screen) {
+    intro.style.display = screen === "intro" ? "flex" : "none";
+    app.style.display = screen === "app" ? "block" : "none";
+  }
 
-    renderLearningAI();
-    renderSubjectButtons();
-  });
+  function showView(id) {
+    document.querySelectorAll(".view").forEach(view => {
+      view.classList.remove("active");
+      view.style.display = "none";
+    });
 
-  // Add Learning AI to the existing sidebar.
-  function renderSubjectButtons() {
-    const sidebar = $("sidebar");
-    if (!sidebar) return;
-
-    if (!$("learning-ai-link")) {
-      const button = document.createElement("button");
-      button.id = "learning-ai-link";
-      button.className = "side-link";
-      button.type = "button";
-      button.textContent = "🤖 LEARNING AI";
-
-      const heading = [...sidebar.querySelectorAll("*")]
-        .find(el => el.children.length === 0 &&
-          el.textContent.trim() === "STUDY");
-
-      if (heading) {
-        heading.insertAdjacentElement("afterend", button);
-      } else {
-        sidebar.prepend(button);
-      }
-
-      button.addEventListener("click", openLearningAI);
+    const selected = $(id);
+    if (selected) {
+      selected.classList.add("active");
+      selected.style.display = "block";
     }
 
-    // Keep the original subject buttons available.
-    const subjectList = $("subject-list");
-    if (subjectList && !subjectList.children.length) {
-      subjects.forEach(subject => {
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = subject;
-        btn.addEventListener("click", () => {
-          openLearningAI();
-          const select = $("ai-subject");
-          if (select) {
-            select.value = subject;
-            showTopics(subject);
-          }
-        });
-        li.appendChild(btn);
-        subjectList.appendChild(li);
-      });
+    if ($("sidebar")) $("sidebar").classList.remove("open");
+  }
+
+  // FORCE INTRO SCREEN ON FIRST LOAD
+  showScreen("intro");
+
+  // START BUTTON - DIRECT FIX
+  startButton.onclick = function (event) {
+    event.preventDefault();
+
+    showScreen("app");
+    showView("dashboard-view");
+
+    renderSubjects();
+    updateDashboard();
+    renderRanking();
+    renderLearningAI();
+
+    console.log("J400+: Started successfully.");
+  };
+
+  // SUBJECTS
+  const subjects = [
+    { id: "english", name: "Use of English", icon: "📖" },
+    { id: "mathematics", name: "Mathematics", icon: "📐" },
+    { id: "physics", name: "Physics", icon: "⚡" },
+    { id: "chemistry", name: "Chemistry", icon: "🧪" },
+    { id: "biology", name: "Biology", icon: "🧬" },
+    { id: "agric", name: "Agricultural Science", icon: "🌱" },
+    { id: "geography", name: "Geography", icon: "🌍" },
+    { id: "computer", name: "Computer Studies", icon: "💻" },
+    { id: "furthermaths", name: "Further Mathematics", icon: "📊" }
+  ];
+
+  const syllabus = {
+    "Use of English": [
+      "Comprehension", "Lexis and Structure", "Oral English",
+      "Parts of Speech", "Sentence Interpretation", "Summary"
+    ],
+    Mathematics: [
+      "Number Bases", "Fractions", "Indices", "Logarithms",
+      "Sets", "Algebra", "Equations", "Inequalities",
+      "Geometry", "Trigonometry", "Statistics", "Probability"
+    ],
+    Physics: [
+      "Measurements and Units", "Scalars and Vectors",
+      "Motion", "Force", "Work, Energy and Power",
+      "Heat", "Waves", "Light", "Electricity", "Magnetism"
+    ],
+    Chemistry: [
+      "Atomic Structure", "Periodic Table", "Chemical Bonding",
+      "Chemical Reactions", "Mole Concept", "Acids and Bases",
+      "Organic Chemistry", "Electrolysis"
+    ],
+    Biology: [
+      "Characteristics of Living Things", "Cell Structure",
+      "Nutrition", "Transport Systems", "Respiration",
+      "Excretion", "Reproduction", "Ecology", "Genetics"
+    ],
+    "Agricultural Science": [
+      "Agricultural Ecology", "Soil Science", "Crop Production",
+      "Animal Production", "Farm Management"
+    ],
+    Geography: [
+      "The Earth", "Weather and Climate", "Rocks",
+      "Landforms", "Population", "Map Reading"
+    ],
+    "Computer Studies": [
+      "Introduction to Computers", "Computer Hardware",
+      "Computer Software", "Data Processing", "Computer Networks"
+    ],
+    "Further Mathematics": [
+      "Matrices", "Calculus", "Vectors", "Probability",
+      "Differentiation", "Integration"
+    ]
+  };
+
+  const STORAGE_KEY = "j400_guest_v3";
+  let saved = {};
+
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch (e) {
+    saved = {};
+  }
+
+  const state = {
+    points: saved.points || 0,
+    completed: saved.completed || [],
+    streak: saved.streak || 0,
+    lastStudyDate: saved.lastStudyDate || "",
+    subject: "",
+    topic: ""
+  };
+
+  function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      points: state.points,
+      completed: state.completed,
+      streak: state.streak,
+      lastStudyDate: state.lastStudyDate
+    }));
+    updateDashboard();
+  }
+
+  function level() {
+    return Math.floor(state.points / 100) + 1;
+  }
+
+  // SUBJECT SIDEBAR
+  function renderSubjects() {
+    const list = $("subject-list");
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    subjects.forEach(subject => {
+      const li = document.createElement("li");
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = subject.icon + " " + subject.name;
+
+      button.onclick = () => openSubject(subject.name);
+
+      li.appendChild(button);
+      list.appendChild(li);
+    });
+  }
+
+  // SUBJECT TOPICS
+  function openSubject(name) {
+    state.subject = name;
+    showView("study-view");
+
+    if ($("subject-title")) $("subject-title").textContent = name;
+    if ($("subject-description")) {
+      $("subject-description").textContent =
+        "Choose a topic to begin studying.";
+    }
+
+    if ($("topic-list-container")) {
+      $("topic-list-container").classList.remove("hidden");
+    }
+    if ($("lesson-container")) {
+      $("lesson-container").classList.add("hidden");
+    }
+    if ($("topic-test-container")) {
+      $("topic-test-container").classList.add("hidden");
+    }
+
+    const grid = $("topics-grid");
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    (syllabus[name] || []).forEach((topic, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "topic-card";
+      button.textContent = (index + 1) + ". " + topic;
+
+      button.onclick = () => openLesson(topic);
+      grid.appendChild(button);
+    });
+  }
+
+  // BASIC LESSON DISPLAY
+  function openLesson(topic) {
+    state.topic = topic;
+
+    $("topic-list-container").classList.add("hidden");
+    $("lesson-container").classList.remove("hidden");
+
+    $("lesson-title").textContent = topic;
+    $("lesson-content").innerHTML = `
+      <h3>Introduction to ${topic}</h3>
+      <p>Welcome to your ${state.subject} lesson.</p>
+      <p>This topic is part of your JAMB preparation. Learning AI will provide detailed teaching, explanations and practice questions once its secure AI service is connected.</p>
+      <div class="key-point">
+        <strong>J400+ Study Tip:</strong>
+        Understand the basic definitions, principles and examples before attempting questions.
+      </div>
+    `;
+
+    recordStudyDay();
+  }
+
+  // UNDERSTANDING BUTTONS
+  if ($("understand-btn")) {
+    $("understand-btn").onclick = () => {
+      $("lesson-container").classList.add("hidden");
+      $("topic-test-container").classList.remove("hidden");
+      $("topic-question").textContent =
+        "Practice questions for " + state.topic +
+        " will be provided by the Learning AI question service.";
+      $("topic-options").innerHTML =
+        "<p>Connect the question bank to start your assessment.</p>";
+    };
+  }
+
+  if ($("dont-understand-btn")) {
+    $("dont-understand-btn").onclick = () => {
+      alert("Keep studying. Learning AI will help explain difficult concepts.");
+    };
+  }
+
+  if ($("back-to-topics")) {
+    $("back-to-topics").onclick = () => openSubject(state.subject);
+  }
+
+  if ($("back-dashboard")) {
+    $("back-dashboard").onclick = () => showView("dashboard-view");
+  }
+
+  if ($("back-to-lesson")) {
+    $("back-to-lesson").onclick = () => {
+      $("topic-test-container").classList.add("hidden");
+      $("lesson-container").classList.remove("hidden");
+    };
+  }
+
+  // DASHBOARD
+  function updateDashboard() {
+    const passed = state.completed.length;
+
+    if ($("header-points")) {
+      $("header-points").textContent = state.points + " pts";
+    }
+    if ($("header-level")) {
+      $("header-level").textContent = "Level " + level();
+    }
+    if ($("dashboard-points")) {
+      $("dashboard-points").textContent = state.points;
+    }
+    if ($("dashboard-passed")) {
+      $("dashboard-passed").textContent = passed;
+    }
+    if ($("dashboard-streak")) {
+      $("dashboard-streak").textContent = state.streak;
+    }
+    if ($("dashboard-level")) {
+      $("dashboard-level").textContent = level();
+    }
+
+    const percentage = Math.min(100, Math.round(
+      passed / 100 * 100
+    ));
+
+    if ($("progress-bar")) {
+      $("progress-bar").style.width = percentage + "%";
+    }
+    if ($("progress-percentage")) {
+      $("progress-percentage").textContent =
+        percentage + "% completed";
     }
   }
 
-  // Create the Learning AI screen inside the existing main content.
+  function renderRanking() {
+    const ranking = $("ranking-list");
+    if (!ranking) return;
+
+    ranking.innerHTML = `
+      <div class="ranking-row">
+        <span>1</span>
+        <span>You</span>
+        <span>${state.completed.length}</span>
+        <span>${state.points}</span>
+        <span>${level()}</span>
+      </div>
+    `;
+  }
+
+  function recordStudyDay() {
+    const current = new Date().toISOString().slice(0, 10);
+
+    if (state.lastStudyDate !== current) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+
+      if (state.lastStudyDate === yesterday.toISOString().slice(0, 10)) {
+        state.streak++;
+      } else {
+        state.streak = 1;
+      }
+
+      state.lastStudyDate = current;
+      saveProgress();
+    }
+  }
+
+  // LEARNING AI
   function renderLearningAI() {
     if ($("learning-ai-view")) return;
 
@@ -93,318 +334,180 @@ document.addEventListener("DOMContentLoaded", () => {
     section.className = "view";
 
     section.innerHTML = `
-      <div style="max-width:900px;margin:auto">
-        <div style="margin-bottom:22px">
+      <div class="page-heading">
+        <div>
           <p class="eyebrow">YOUR PERSONAL JAMB TUTOR</p>
-          <h1>🤖 Learning AI</h1>
-          <p>Learn important JAMB topics, ask questions and practise.</p>
+          <h1>🤖 LEARNING AI</h1>
+          <p>Choose a subject and learn important JAMB topics.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h2>Choose your subject</h2>
+        <select id="ai-subject"
+          style="width:100%;padding:14px;border-radius:10px;border:1px solid #ddd">
+          <option value="">Select subject</option>
+          ${subjects.map(s =>
+            `<option value="${s.name}">${s.name}</option>`
+          ).join("")}
+        </select>
+
+        <div id="ai-topics" style="margin-top:20px"></div>
+      </div>
+
+      <div class="content-card">
+        <h2>🎓 J400+ Learning Tutor</h2>
+        <div id="ai-chat"
+          style="height:300px;overflow:auto;padding:12px;background:#f3f6fb;border-radius:12px;margin-bottom:12px">
+          <p>Welcome! Select a subject and ask me what you want to learn.</p>
         </div>
 
-        <div class="content-card" style="margin-bottom:18px">
-          <label for="ai-subject"><strong>Choose your subject</strong></label>
-          <select id="ai-subject"
-            style="display:block;width:100%;padding:14px;margin-top:10px;border:1px solid #ddd;border-radius:10px">
-            <option value="">Select a subject</option>
-            ${subjects.map(s =>
-              `<option value="${s}">${s}</option>`
-            ).join("")}
-          </select>
-
-          <div id="ai-topics" style="margin-top:18px"></div>
-        </div>
-
-        <div class="content-card">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:15px">
-            <div style="font-size:28px">🎓</div>
-            <div>
-              <h2 style="margin:0">J400+ Tutor</h2>
-              <small>JAMB-focused learning assistant</small>
-            </div>
-          </div>
-
-          <div id="ai-chat"
-            style="height:340px;overflow-y:auto;padding:12px;background:#f5f7fb;border-radius:12px;margin-bottom:14px">
-            <div style="background:white;padding:13px;border-radius:12px;margin-bottom:10px">
-              Welcome to J400+ Learning AI! Select a subject and topic, or ask me a JAMB question.
-            </div>
-          </div>
-
-          <form id="ai-form" style="display:flex;gap:8px">
-            <input id="ai-message"
-              type="text"
-              placeholder="Ask your JAMB tutor..."
-              autocomplete="off"
-              style="flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:10px">
-            <button type="submit"
-              style="padding:12px 18px;background:#1261d6;color:white;border:0;border-radius:10px">
-              Send
-            </button>
-          </form>
-
-          <p id="ai-status" style="font-size:12px;color:#777;margin-top:10px">
-            Choose a subject to begin.
-          </p>
-        </div>
+        <form id="ai-form" style="display:flex;gap:8px">
+          <input id="ai-message" placeholder="Ask your JAMB question..."
+            style="min-width:0;flex:1;padding:13px;border:1px solid #ddd;border-radius:10px">
+          <button type="submit" class="action-btn">Send</button>
+        </form>
+        <p id="ai-status">AI teaching service needs to be connected.</p>
       </div>
     `;
 
     main.appendChild(section);
 
-    $("ai-subject").addEventListener("change", e => {
-      showTopics(e.target.value);
-    });
+    $("ai-subject").onchange = e => {
+      const name = e.target.value;
+      const box = $("ai-topics");
 
-    $("ai-form").addEventListener("submit", sendMessage);
-  }
+      box.innerHTML = "";
 
-  function openLearningAI() {
-    document.querySelectorAll(".view").forEach(view => {
-      view.classList.remove("active");
-    });
+      (syllabus[name] || []).forEach(topic => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "topic-card";
+        button.textContent = "📘 " + topic;
+        button.style.margin = "5px";
 
-    $("learning-ai-view").classList.add("active");
+        button.onclick = () => {
+          $("ai-message").value =
+            "Teach me " + topic + " in " + name +
+            " from beginner level to JAMB level, with examples and practice questions.";
+          $("ai-form").requestSubmit();
+        };
 
-    document.querySelectorAll(".side-link").forEach(button => {
-      button.classList.remove("active");
-    });
-
-    $("learning-ai-link").classList.add("active");
-
-    if ($("sidebar")) $("sidebar").classList.remove("open");
-  }
-
-  // Initial topic guide. The complete official syllabus can be
-  // added progressively without changing the chat interface.
-  const topicGuide = {
-    "Use of English": [
-      "Comprehension",
-      "Lexis and Structure",
-      "Oral English",
-      "Sentence Interpretation",
-      "Summary",
-      "Parts of Speech"
-    ],
-    "Mathematics": [
-      "Number Bases",
-      "Fractions",
-      "Indices",
-      "Logarithms",
-      "Sets",
-      "Algebra",
-      "Equations",
-      "Inequalities",
-      "Geometry",
-      "Trigonometry",
-      "Statistics",
-      "Probability"
-    ],
-    "Physics": [
-      "Measurements and Units",
-      "Scalars and Vectors",
-      "Motion",
-      "Force",
-      "Work, Energy and Power",
-      "Heat",
-      "Waves",
-      "Light",
-      "Electricity",
-      "Magnetism"
-    ],
-    "Chemistry": [
-      "Atomic Structure",
-      "Periodic Table",
-      "Chemical Bonding",
-      "Chemical Reactions",
-      "Mole Concept",
-      "Acids, Bases and Salts",
-      "Organic Chemistry",
-      "Electrolysis"
-    ],
-    "Biology": [
-      "Characteristics of Living Things",
-      "Cell Structure",
-      "Nutrition",
-      "Transport Systems",
-      "Respiration",
-      "Excretion",
-      "Reproduction",
-      "Ecology",
-      "Genetics",
-      "Evolution"
-    ],
-    "Agricultural Science": [
-      "Agricultural Ecology",
-      "Soil Science",
-      "Farm Management",
-      "Crop Production",
-      "Animal Production",
-      "Agricultural Economics"
-    ],
-    "Geography": [
-      "The Earth",
-      "Weather and Climate",
-      "Rocks",
-      "Landforms",
-      "Population",
-      "Map Reading"
-    ],
-    "Computer Studies": [
-      "Introduction to Computers",
-      "Computer Hardware",
-      "Computer Software",
-      "Data Processing",
-      "Computer Networks",
-      "Internet"
-    ]
-  };
-
-  function showTopics(subject) {
-    const container = $("ai-topics");
-    if (!container) return;
-
-    if (!subject) {
-      container.innerHTML = "";
-      return;
-    }
-
-    const topics = topicGuide[subject] || [];
-
-    container.innerHTML = `
-      <h3>Important ${subject} topics</h3>
-      <p style="color:#777;font-size:13px">
-        Select a topic to start your lesson.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px">
-        ${topics.map(topic => `
-          <button type="button"
-            class="ai-topic-button"
-            data-topic="${topic.replace(/"/g, "&quot;")}"
-            style="padding:12px;text-align:left;border:1px solid #ddd;border-radius:9px;background:white">
-            📘 ${topic}
-          </button>
-        `).join("")}
-      </div>
-    `;
-
-    container.querySelectorAll(".ai-topic-button").forEach(button => {
-      button.addEventListener("click", () => {
-        const message =
-          `Teach me ${button.dataset.topic} in ${subject} from beginner level to JAMB level. Explain step by step, give worked examples and test me.`;
-        $("ai-message").value = message;
-        sendMessage(new Event("submit"));
+        box.appendChild(button);
       });
-    });
+    };
+
+    $("ai-form").onsubmit = async e => {
+      e.preventDefault();
+
+      const subject = $("ai-subject").value;
+      const input = $("ai-message");
+      const message = input.value.trim();
+
+      if (!subject) {
+        $("ai-status").textContent = "Select a subject first.";
+        return;
+      }
+
+      if (!message) return;
+
+      addChat(message, "user");
+      input.value = "";
+
+      $("ai-status").textContent = "Connecting to Learning AI...";
+
+      try {
+        const response = await fetch("/api/learning-ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ subject, message })
+        });
+
+        if (!response.ok) throw new Error("AI backend unavailable");
+
+        const data = await response.json();
+        if (!data.reply) throw new Error("No response received");
+
+        addChat(data.reply, "ai");
+        $("ai-status").textContent = "Ready for your next question.";
+
+      } catch (error) {
+        addChat(
+          "The Learning AI interface is ready, but the secure AI service has not been connected yet. We need to set up the backend before I can generate live lessons.",
+          "ai"
+        );
+        $("ai-status").textContent = "AI connection required.";
+        console.error(error);
+      }
+    };
   }
 
-  function addChatMessage(message, type) {
+  function addChat(message, type) {
     const chat = $("ai-chat");
     const bubble = document.createElement("div");
 
-    bubble.style.cssText = `
-      padding:13px;
-      border-radius:12px;
-      margin-bottom:10px;
-      white-space:pre-wrap;
-      overflow-wrap:anywhere;
-      background:${type === "user" ? "#dceaff" : "white"};
-      margin-left:${type === "user" ? "35px" : "0"};
-      margin-right:${type === "user" ? "0" : "35px"};
-    `;
+    bubble.style.cssText =
+      "padding:12px;margin:8px 0;border-radius:10px;white-space:pre-wrap;background:" +
+      (type === "user" ? "#dceaff" : "white");
 
     bubble.textContent = message;
     chat.appendChild(bubble);
     chat.scrollTop = chat.scrollHeight;
   }
 
-  async function sendMessage(event) {
-    event.preventDefault();
+  // LEARNING AI SIDEBAR BUTTON
+  const sidebar = $("sidebar");
 
-    const input = $("ai-message");
-    const subject = $("ai-subject").value;
-    const message = input.value.trim();
+  if (sidebar && !$("learning-ai-link")) {
+    const button = document.createElement("button");
+    button.id = "learning-ai-link";
+    button.className = "side-link";
+    button.type = "button";
+    button.textContent = "🤖 LEARNING AI";
+    button.style.cssText =
+      "display:block;width:100%;text-align:left;padding:13px;cursor:pointer";
 
-    if (!message) return;
+    const heading = [...sidebar.querySelectorAll("*")].find(el =>
+      el.children.length === 0 &&
+      el.textContent.trim() === "STUDY"
+    );
 
-    if (!subject) {
-      $("ai-status").textContent = "Please select your JAMB subject first.";
-      return;
+    if (heading) {
+      heading.insertAdjacentElement("afterend", button);
+    } else {
+      sidebar.prepend(button);
     }
 
-    addChatMessage(message, "user");
-    input.value = "";
-
-    $("ai-status").textContent = "Your tutor is preparing a response...";
-
-    try {
-      // This endpoint requires the secure AI backend to be installed.
-      const response = await fetch("/api/learning-ai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          subject,
-          message
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error("AI backend is not connected yet.");
-      }
-
-      const data = await response.json();
-
-      if (!data.reply) {
-        throw new Error("The tutor returned an empty response.");
-      }
-
-      addChatMessage(data.reply, "ai");
-      $("ai-status").textContent = "Ready for your next question.";
-
-    } catch (error) {
-      addChatMessage(
-        "Your Learning AI interface is ready, but its AI teaching service has not been connected yet. We need to add the secure backend before it can generate live ChatGPT-style lessons. Your message has not been lost if you still have it in the chat.",
-        "ai"
-      );
-
-      $("ai-status").textContent = "AI backend connection required.";
-      console.error(error);
-    }
+    button.onclick = () => {
+      if (!$("learning-ai-view")) renderLearningAI();
+      showView("learning-ai-view");
+    };
   }
 
-  // Mobile sidebar
-  const menu = $("menu-toggle");
-  if (menu) {
-    menu.addEventListener("click", () => {
-      if ($("sidebar")) $("sidebar").classList.toggle("open");
-    });
-  }
-
-  // Existing dashboard and CBT navigation
+  // CBT AND DASHBOARD SIDEBAR
   document.querySelectorAll(".side-link[data-page]").forEach(button => {
-    button.addEventListener("click", () => {
-      const page = button.dataset.page;
-
-      if (page === "dashboard") {
-        document.querySelectorAll(".view").forEach(v =>
-          v.classList.remove("active")
-        );
-        if ($("dashboard-view")) $("dashboard-view").classList.add("active");
+    button.onclick = () => {
+      if (button.dataset.page === "dashboard") {
+        showView("dashboard-view");
+        updateDashboard();
+        renderRanking();
       }
 
-      if (page === "cbt") {
-        document.querySelectorAll(".view").forEach(v =>
-          v.classList.remove("active")
-        );
-        if ($("cbt-view")) $("cbt-view").classList.add("active");
+      if (button.dataset.page === "cbt") {
+        showView("cbt-view");
       }
-
-      document.querySelectorAll(".side-link").forEach(b =>
-        b.classList.remove("active")
-      );
-      button.classList.add("active");
-
-      if ($("sidebar")) $("sidebar").classList.remove("open");
-    });
+    };
   });
 
-  console.log("J400+ started successfully.");
+  // MOBILE MENU
+  if ($("menu-toggle")) {
+    $("menu-toggle").onclick = () => {
+      if ($("sidebar")) $("sidebar").classList.toggle("open");
+    };
+  }
+
+  updateDashboard();
+  renderRanking();
+
+  console.log("J400+ application loaded.");
 });
